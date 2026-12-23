@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/icons";
 import { ApiRequestError, protectedApiRequest } from "@/lib/api-client";
 import { ImageUploadField } from "@/components/ui/image-upload-field";
 import { formatBdt, formatHarvestDate } from "@/features/batches/batch-display";
+import { BatchImage } from "@/features/batches/batch-image";
 import { OperatorDashboardGuard, OperatorDashboardShell } from "./operator-shell";
 import { parseOperatorBatchList, type OperatorBatch, type OperatorBatchListResponse } from "./operator-contract";
 import { useToast } from "@/components/ui/toast";
@@ -182,7 +183,21 @@ export function MyBatchesPage() {
                     <tbody className="divide-y divide-outline-variant font-body text-body-sm">
                       {data.items.map((batch) => (
                         <tr key={batch._id} className="hover:bg-surface-container-low/50">
-                          <td className="px-5 py-3.5"><div className="font-title text-title-md">{batch.title}</div><div className="text-on-surface-variant">{batch.cropName}</div></td>
+                          <td className="px-5 py-3.5">
+                            <div className="flex items-center gap-3">
+                              <span className="h-12 w-12 shrink-0 overflow-hidden rounded border border-outline-variant bg-surface-container">
+                                <BatchImage
+                                  src={batch.image}
+                                  alt={`${batch.cropName} harvest`}
+                                  className="block h-full w-full object-cover"
+                                />
+                              </span>
+                              <div>
+                                <div className="font-title text-title-md">{batch.title}</div>
+                                <div className="text-on-surface-variant">{batch.cropName}</div>
+                              </div>
+                            </div>
+                          </td>
                           <td className="px-4 py-3.5">{formatHarvestDate(batch.harvestDate)}</td>
                           <td className="px-4 py-3.5">{batch.availableKg}/{batch.totalKg} kg</td>
                           <td className="px-4 py-3.5">{formatBdt(batch.pricePerKg)} / kg</td>
