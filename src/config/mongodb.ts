@@ -56,6 +56,7 @@ export function getAuthMongoClient(): MongoClient {
       appName: "krishihaat-client-auth",
       serverSelectionTimeoutMS: 5_000,
       connectTimeoutMS: 10_000,
+      socketTimeoutMS: 45_000,
       maxPoolSize: 10,
       retryWrites: true,
       retryReads: true,
@@ -74,6 +75,11 @@ export function getAuthMongoClient(): MongoClient {
     uri: serverEnv.MONGODB_URI,
     client,
   };
+  client.once("close", () => {
+    if (authMongoGlobal.__krishiHaatAuthMongo?.client === client) {
+      delete authMongoGlobal.__krishiHaatAuthMongo;
+    }
+  });
   return client;
 }
 
