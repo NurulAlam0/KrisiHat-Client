@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Fixed Left Sidebar (Role-Adaptive, My Profile Active) -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-6 flex items-center border-b border-light-outline-variant">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <!-- Buyer Nav -->
+      <nav id="nav-buyer" aria-label="Buyer Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-buyer-dashboard-desktop/BuyerDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+        <a href="../krishihaat-buyer-orders-desktop/BuyerOrdersDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span><span>My Orders</span></a>
+        <a href="../krishihaat-buyer-payments-desktop/BuyerPaymentsDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span>Payment History</span></a>
+        <a href="../krishihaat-batches-desktop/HarvestBatchesDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span><span>Browse Harvests</span></a>
+        <a href="#profile-main" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>My Profile</span>
+        </a>
+      </nav>
+
+      <!-- Operator Nav -->
+      <nav id="nav-operator" hidden aria-label="Operator Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+        <a href="../krishihaat-add-batch-desktop/AddBatchDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span><span>Add New Batch</span></a>
+        <a href="../krishihaat-my-batches-desktop/MyBatchesDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span><span>My Batches</span></a>
+        <a href="#profile-main" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>My Profile</span>
+        </a>
+      </nav>
+
+      <!-- Admin Nav -->
+      <nav id="nav-admin" hidden aria-label="Admin Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-admin-dashboard-desktop/AdminDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+        <a href="../krishihaat-admin-crops-desktop/AdminCropsDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span><span>Manage Crops</span></a>
+        <a href="../krishihaat-admin-users-desktop/AdminUsersDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span><span>Manage Users</span></a>
+        <a href="../krishihaat-admin-batches-desktop/AdminBatchesDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span><span>All Batches</span></a>
+        <a href="../krishihaat-admin-transactions-desktop/AdminTransactionsDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span><span>Transactions</span></a>
+        <a href="#profile-main" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>My Profile</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Section -->
+      <div class="px-4 py-5 border-t border-light-outline-variant flex flex-col gap-4">
+        <a href="../krishihaat-about-desktop/AboutDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+          <span id="sidebar-avatar" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0 overflow-hidden">FY</span>
+          <div class="min-w-0 flex-1">
+            <p id="sidebar-name" class="font-title text-title-md text-light-on-surface truncate">Farhana Yasmin</p>
+            <p id="sidebar-role" class="font-label text-label-sm text-light-primary truncate">Buyer</p>
+          </div>
+        </div>
+        <a href="../krishihaat-login-desktop/LoginDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-error font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1160px] mx-auto px-6 sm:px-10 py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <span>Dashboard</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface font-bold" aria-current="page">My Profile</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">My Profile</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Manage your personal information and account details.</p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-tertiary" aria-hidden="true"></span>
+            </button>
+            <div class="h-10 pl-1.5 pr-3 rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center gap-2">
+              <span id="header-avatar" class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center overflow-hidden">FY</span>
+              <span id="header-name" class="font-label text-label-md text-light-on-surface hidden sm:inline">Farhana Yasmin</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="profile-main" class="flex-1 max-w-[1160px] w-full mx-auto px-6 sm:px-10 py-8 flex flex-col gap-6">
+
+        <!-- Role Preview Switcher (Shared Page Demo) -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Preview Shared Profile by Authenticated Role</span>
+          <div class="flex items-center gap-1 p-1 rounded border border-light-outline-variant bg-light-surface-container-low" role="group" aria-label="Switch authenticated role view">
+            <button type="button" data-role="buyer" class="role-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer">Buyer</button>
+            <button type="button" data-role="operator" class="role-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Operator</button>
+            <button type="button" data-role="admin" class="role-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Admin</button>
+          </div>
+        </div>
+
+        <!-- Success Toast -->
+        <div id="p-toast" hidden role="status" class="rounded-md bg-light-secondary-container border border-light-primary/30 px-4 py-3 flex items-center justify-between gap-3 text-light-on-secondary-container">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md">Profile updated successfully</span>
+          </div>
+          <button type="button" id="p-toast-close" aria-label="Dismiss message" class="text-light-on-secondary-container hover:text-light-primary cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+
+        <!-- 2. Profile Header Card -->
+        <section aria-label="Profile Identity" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div class="flex items-center gap-5 min-w-0">
+            <div id="p-avatar-large" class="w-20 h-20 rounded-full bg-light-primary-container text-light-on-primary-container font-headline text-headline-md flex items-center justify-center border border-light-outline-variant shrink-0 overflow-hidden">FY</div>
+            <div class="min-w-0 flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h2 id="p-display-name" class="font-headline text-headline-sm text-light-on-surface truncate">Farhana Yasmin</h2>
+                <span id="p-role-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Buyer</span>
+                <span id="p-verified-badge" hidden class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
+              </div>
+              <p id="p-display-email" class="font-body text-body-md text-light-on-surface-variant truncate">farhana.yasmin@krishihaat.bd</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <input id="p-photo-input" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            <label for="p-photo-input" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-md text-light-on-surface inline-flex items-center gap-2 cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+              <span>Change Photo</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Two-Column Profile Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+          <!-- 3. Personal Information Form (2/3 width) -->
+          <form id="p-form" novalidate class="lg:col-span-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-5">
+            <div class="pb-3 border-b border-light-outline-variant">
+              <h2 class="font-title text-title-lg text-light-on-surface">Personal Information</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Update your contact details and delivery or farm location.</p>
+            </div>
+
+            <!-- Profile Photo Upload Controls -->
+            <div class="flex flex-wrap items-center gap-4 p-4 rounded bg-light-surface-container-low border border-light-outline-variant/80">
+              <div id="p-avatar-preview" class="w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center justify-center border border-light-outline-variant shrink-0 overflow-hidden">FY</div>
+              <div class="flex-1 min-w-[200px]">
+                <p class="font-label text-label-md text-light-on-surface">Profile Photo</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Upload a clear portrait photo. Format and size limits follow server policy.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label for="p-photo-input" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm cursor-pointer">Replace</label>
+                <button type="button" id="p-remove-photo" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:text-error font-label text-label-sm cursor-pointer">Remove</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Full Name -->
+              <div class="flex flex-col gap-1.5">
+                <label for="p-name" class="font-label text-label-md text-light-on-surface">Full Name <span class="text-error">*</span></label>
+                <input id="p-name" name="name" type="text" value="Farhana Yasmin" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <p id="p-name-err" hidden class="font-body text-body-sm text-error">Please enter your full name.</p>
+              </div>
+
+              <!-- Phone Number -->
+              <div class="flex flex-col gap-1.5">
+                <label for="p-phone" class="font-label text-label-md text-light-on-surface">Phone Number</label>
+                <input id="p-phone" name="phone" type="tel" value="+880 1712-458920" placeholder="+880 1XXX-XXXXXX" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <p id="p-phone-err" hidden class="font-body text-body-sm text-error">Enter a valid Bangladesh phone number.</p>
+              </div>
+
+              <!-- Operator-Only Field: Farm / Group Name -->
+              <div id="p-farm-wrap" hidden class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="p-farm" class="font-label text-label-md text-light-on-surface">Farm / Group Name <span class="text-error">*</span></label>
+                <input id="p-farm" name="farmName" type="text" value="Green Valley Agro Farm" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <p id="p-farm-err" hidden class="font-body text-body-sm text-error">Farm or group name is required for operator accounts.</p>
+              </div>
+
+              <!-- Searchable 64 Districts Dropdown -->
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="p-district" class="font-label text-label-md text-light-on-surface">District (64 Bangladesh Districts)</label>
+                <input id="p-district" name="district" list="bd-districts-list" value="Dhaka" placeholder="Search and select your district..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <datalist id="bd-districts-list"></datalist>
+              </div>
+
+              <!-- Address -->
+              <div class="sm:col-span-2 flex flex-col gap-1.5">
+                <label for="p-address" class="font-label text-label-md text-light-on-surface">Address</label>
+                <textarea id="p-address" name="address" rows="3" placeholder="Enter your full address" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">House 18, Road 4, Dhanmondi, Dhaka 1205</textarea>
+              </div>
+
+              <!-- Read-only Email -->
+              <div class="flex flex-col gap-1.5">
+                <label for="p-email-ro" class="font-label text-label-md text-light-on-surface">Email Address</label>
+                <input id="p-email-ro" type="email" value="farhana.yasmin@krishihaat.bd" readonly class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3.5 py-2.5 font-body text-body-md text-light-on-surface-variant cursor-not-allowed">
+                <p class="font-body text-body-sm text-light-on-surface-variant">Email cannot be changed here.</p>
+              </div>
+
+              <!-- Read-only Account Role -->
+              <div class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-light-on-surface">Account Role</span>
+                <div class="min-h-12 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+                  <span id="p-role-ro" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Buyer</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Read-only</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Form Actions -->
+            <div class="pt-4 border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-end gap-3">
+              <button type="button" id="p-discard" class="w-full sm:w-auto px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low font-label text-label-lg text-light-on-surface cursor-pointer">Discard Changes</button>
+              <button type="submit" id="p-save" disabled class="w-full sm:w-auto px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer">Save Changes</button>
+            </div>
+          </form>
+
+          <!-- 4. Account Information Panel (1/3 width) -->
+          <aside aria-label="Account Information" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
+            <div class="pb-3 border-b border-light-outline-variant">
+              <h2 class="font-title text-title-lg text-light-on-surface">Account Information</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Read-only account status and registration details.</p>
+            </div>
+
+            <dl class="flex flex-col gap-3.5 font-body text-body-sm">
+              <div>
+                <dt class="text-light-on-surface-variant">Account Role</dt>
+                <dd id="p-panel-role" class="font-bold text-light-on-surface mt-0.5">Buyer</dd>
+              </div>
+              <div>
+                <dt class="text-light-on-surface-variant">Email Address</dt>
+                <dd id="p-panel-email" class="font-bold text-light-on-surface break-all mt-0.5">farhana.yasmin@krishihaat.bd</dd>
+              </div>
+              <div id="p-panel-verif-wrap" hidden>
+                <dt class="text-light-on-surface-variant">Operator Verification</dt>
+                <dd class="mt-1">
+                  <span id="p-panel-verif" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Verified</span>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-light-on-surface-variant">Account Created</dt>
+                <dd id="p-panel-created" class="font-bold text-light-on-surface mt-0.5">14 Jan 2026</dd>
+              </div>
+            </dl>
+
+            <div class="pt-3 border-t border-light-outline-variant/60 flex items-start gap-2.5 font-body text-body-sm text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">lock</span>
+              <p class="text-balance">Role permissions and email identity are managed securely by the platform.</p>
+            </div>
+          </aside>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DISTRICTS = [
+        "Bagerhat","Bandarban","Barguna","Barishal","Bhola","Bogura","Brahmanbaria","Chandpur",
+        "Chapainawabganj","Chattogram","Chuadanga","Cox's Bazar","Cumilla","Dhaka","Dinajpur","Faridpur",
+        "Feni","Gaibandha","Gazipur","Gopalganj","Habiganj","Jamalpur","Jashore","Jhalokati","Jhenaidah",
+        "Joypurhat","Khagrachhari","Khulna","Kishoreganj","Kurigram","Kushtia","Lakshmipur","Lalmonirhat",
+        "Madaripur","Magura","Manikganj","Meherpur","Moulvibazar","Munshiganj","Mymensingh","Naogaon",
+        "Narail","Narayanganj","Narsingdi","Natore","Netrokona","Nilphamari","Noakhali","Pabna",
+        "Panchagarh","Patuakhali","Pirojpur","Rajbari","Rajshahi","Rangamati","Rangpur","Satkhira",
+        "Shariatpur","Sherpur","Sirajganj","Sunamganj","Sylhet","Tangail","Thakurgaon"
+      ];
+      const dl = document.getElementById('bd-districts-list');
+      DISTRICTS.forEach((d) => { const opt = document.createElement('option'); opt.value = d; dl.appendChild(opt); });
+
+      const profiles = {
+        buyer: { name: 'Farhana Yasmin', initials: 'FY', email: 'farhana.yasmin@krishihaat.bd', role: 'Buyer', phone: '+880 1712-458920', district: 'Dhaka', address: 'House 18, Road 4, Dhanmondi, Dhaka 1205', farm: '', verified: false, created: '14 Jan 2026' },
+        operator: { name: 'Rafiqul Islam', initials: 'RI', email: 'rafiqul.islam@greenvalley.bd', role: 'Operator', phone: '+880 1711-889410', district: 'Rajshahi', address: 'Village Charghat, Paba Upazila, Rajshahi', farm: 'Green Valley Agro Farm', verified: true, created: '03 Dec 2025' },
+        admin: { name: 'Tariqul Islam', initials: 'TI', email: 'tariqul.admin@krishihaat.bd', role: 'Admin', phone: '+880 1819-330210', district: 'Dhaka', address: 'KrishiHaat Operations Office, Banani, Dhaka', farm: '', verified: false, created: '01 Nov 2025' }
+      };
+
+      let currentRole = 'buyer';
+      let avatarUrl = '';
+      const form = document.getElementById('p-form');
+      const saveBtn = document.getElementById('p-save');
+      const toast = document.getElementById('p-toast');
+      const nameInput = document.getElementById('p-name');
+      const phoneInput = document.getElementById('p-phone');
+      const farmInput = document.getElementById('p-farm');
+      const districtInput = document.getElementById('p-district');
+      const addressInput = document.getElementById('p-address');
+
+      function getInitials(n) {
+        return n.trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase() || 'KH';
+      }
+
+      function renderAvatars(initials) {
+        ['sidebar-avatar', 'header-avatar', 'p-avatar-large', 'p-avatar-preview'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (avatarUrl) {
+            el.innerHTML = '<img src="' + avatarUrl + '" alt="Profile avatar" class="w-full h-full object-cover" />';
+          } else {
+            el.textContent = initials;
+          }
+        });
+      }
+
+      function applyRole(role) {
+        currentRole = role;
+        const p = profiles[role];
+        document.querySelectorAll('.role-btn').forEach((b) => {
+          const active = b.dataset.role === role;
+          b.className = active
+            ? 'role-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer'
+            : 'role-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer';
+        });
+
+        document.getElementById('nav-buyer').hidden = role !== 'buyer';
+        document.getElementById('nav-operator').hidden = role !== 'operator';
+        document.getElementById('nav-admin').hidden = role !== 'admin';
+        document.getElementById('p-farm-wrap').hidden = role !== 'operator';
+        document.getElementById('p-verified-badge').hidden = role !== 'operator';
+        document.getElementById('p-panel-verif-wrap').hidden = role !== 'operator';
+
+        nameInput.value = p.name;
+        phoneInput.value = p.phone;
+        districtInput.value = p.district;
+        addressInput.value = p.address;
+        farmInput.value = p.farm;
+        document.getElementById('p-email-ro').value = p.email;
+
+        document.getElementById('sidebar-name').textContent = p.name;
+        document.getElementById('sidebar-role').textContent = p.role === 'Operator' ? 'Verified Operator' : p.role;
+        document.getElementById('header-name').textContent = p.name;
+        document.getElementById('p-display-name').textContent = p.name;
+        document.getElementById('p-display-email').textContent = p.email;
+        document.getElementById('p-role-badge').textContent = p.role;
+        document.getElementById('p-role-ro').textContent = p.role;
+        document.getElementById('p-panel-role').textContent = p.role;
+        document.getElementById('p-panel-email').textContent = p.email;
+        document.getElementById('p-panel-created').textContent = p.created;
+
+        avatarUrl = '';
+        renderAvatars(p.initials);
+        saveBtn.disabled = true;
+        toast.hidden = true;
+      }
+
+      document.querySelectorAll('.role-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyRole(btn.dataset.role));
+      });
+
+      form.addEventListener('input', () => { saveBtn.disabled = false; });
+
+      document.getElementById('p-photo-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          avatarUrl = reader.result;
+          renderAvatars(getInitials(nameInput.value));
+          saveBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('p-remove-photo').addEventListener('click', () => {
+        avatarUrl = '';
+        renderAvatars(getInitials(nameInput.value));
+        saveBtn.disabled = false;
+      });
+
+      document.getElementById('p-discard').addEventListener('click', () => applyRole(currentRole));
+      document.getElementById('p-toast-close').addEventListener('click', () => { toast.hidden = true; });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameValid = nameInput.value.trim().length > 0;
+        const farmValid = currentRole !== 'operator' || farmInput.value.trim().length > 0;
+        document.getElementById('p-name-err').hidden = nameValid;
+        document.getElementById('p-farm-err').hidden = farmValid;
+        if (!nameValid || !farmValid) return;
+
+        const updatedName = nameInput.value.trim();
+        profiles[currentRole].name = updatedName;
+        profiles[currentRole].phone = phoneInput.value.trim();
+        profiles[currentRole].district = districtInput.value.trim();
+        profiles[currentRole].address = addressInput.value.trim();
+        if (currentRole === 'operator') profiles[currentRole].farm = farmInput.value.trim();
+
+        document.getElementById('sidebar-name').textContent = updatedName;
+        document.getElementById('header-name').textContent = updatedName;
+        document.getElementById('p-display-name').textContent = updatedName;
+        renderAvatars(getInitials(updatedName));
+        saveBtn.disabled = true;
+        toast.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Harvest Batches (Mobile 390px) — Admin — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Admin Header (Reuses Screen 14 Nav) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-page-margin h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="m-ab-toggle" type="button" aria-label="Open admin menu" class="w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-light-on-surface truncate">All Batches</h1>
+        </div>
+        <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center shrink-0">TI</span>
+      </div>
+
+      <nav id="m-ab-drawer" hidden aria-label="Mobile Admin Navigation" class="border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-4 flex flex-col gap-1.5">
+        <a href="../krishihaat-admin-dashboard-mobile/AdminDashboardMobile.html" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span></a>
+        <a href="../krishihaat-admin-crops-mobile/AdminCropsMobile.html" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">eco</span><span>Manage Crops</span></a>
+        <a href="../krishihaat-admin-users-mobile/AdminUsersMobile.html" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center justify-between"><span class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">group</span><span>Manage Users</span></span><span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">5</span></a>
+        <a href="#top" class="px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>All Batches</span></a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1 px-page-margin py-5 flex flex-col gap-4">
+
+      <!-- Compact Summary Grid -->
+      <section class="grid grid-cols-2 gap-3">
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5"><span class="font-label text-label-sm text-light-on-surface-variant">Total Batches</span><p class="font-headline text-headline-sm tabular-nums">142</p></article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5"><span class="font-label text-label-sm text-light-on-surface-variant">Open</span><p class="font-headline text-headline-sm text-light-primary tabular-nums">68</p></article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5"><span class="font-label text-label-sm text-light-on-surface-variant">Dispatched</span><p class="font-headline text-headline-sm text-light-tertiary tabular-nums">29</p></article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-3.5"><span class="font-label text-label-sm text-light-on-surface-variant">Delivered</span><p class="font-headline text-headline-sm tabular-nums">41</p></article>
+      </section>
+
+      <!-- Search + Filter Drawer Trigger -->
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+          <input type="search" placeholder="Search batch or ID..." class="w-full h-11 pl-10 pr-3 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-sm">
+        </div>
+        <button id="m-open-filters" type="button" class="h-11 px-3.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]">tune</span>
+          <span>Filters</span>
+        </button>
+      </div>
+
+      <!-- Stacked Batch Cards -->
+      <section class="flex flex-col gap-3">
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="images/image_1.png" alt="Himsagar Mango" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-label-sm text-light-on-surface-variant">BATCH-2026-0412</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Open</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface truncate">Rajshahi Himsagar Grade-A</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant truncate">Himsagar Mango · Padma Valley Growers</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 font-body text-body-sm">
+            <span><strong class="text-light-on-surface">District:</strong> Rajshahi</span>
+            <span><strong class="text-light-on-surface">Harvest:</strong> 28 Dec 2026</span>
+            <span><strong class="text-light-on-surface">Stock:</strong> 320 / 500 kg</span>
+            <span><strong class="text-light-on-surface">Avail:</strong> 180 kg · ৳185/kg</span>
+          </div>
+          <button type="button" class="m-open-detail w-full py-2 rounded border border-light-outline-variant font-label text-label-md text-light-primary cursor-pointer">View Details</button>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="images/image_2.png" alt="Red Tomato" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-label-sm text-light-on-surface-variant">BATCH-2026-0409</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Open</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface truncate">Bogura Roma Red Tomato Lot</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant truncate">Red Tomato · Karim Agro Farm</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 font-body text-body-sm">
+            <span><strong class="text-light-on-surface">District:</strong> Bogura</span>
+            <span><strong class="text-light-on-surface">Harvest:</strong> 24 Dec 2026</span>
+            <span><strong class="text-light-on-surface">Stock:</strong> 650 / 800 kg</span>
+            <span><strong class="text-light-on-surface">Avail:</strong> 150 kg · ৳62/kg</span>
+          </div>
+          <button type="button" class="m-open-detail w-full py-2 rounded border border-light-outline-variant font-label text-label-md text-light-primary cursor-pointer">View Details</button>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-start gap-3">
+            <img src="images/image_3.png" alt="Dinajpur Lychee" class="w-12 h-12 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-label-sm text-light-on-surface-variant">BATCH-2026-0406</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shrink-0">Dispatched</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface truncate">Dinajpur Madhu Lychee Crate</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant truncate">Dinajpur Lychee · Barind Fresh Harvest</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 font-body text-body-sm">
+            <span><strong class="text-light-on-surface">District:</strong> Dinajpur</span>
+            <span><strong class="text-light-on-surface">Harvest:</strong> 21 Dec 2026</span>
+            <span><strong class="text-light-on-surface">Stock:</strong> 400 / 400 kg</span>
+            <span><strong class="text-light-on-surface">Avail:</strong> 0 kg · ৳240/kg</span>
+          </div>
+          <button type="button" class="m-open-detail w-full py-2 rounded border border-light-outline-variant font-label text-label-md text-light-primary cursor-pointer">View Details</button>
+        </article>
+      </section>
+    </main>
+
+    <!-- Mobile Filter Bottom Sheet -->
+    <div id="m-filter-sheet" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-end">
+      <div class="w-full bg-light-surface-container-lowest rounded-t-lg border-t border-light-outline-variant p-5 flex flex-col gap-3 max-h-[751px] overflow-y-auto" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+        <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+          <h2 class="font-headline text-headline-sm">Filter Batches</h2>
+          <button id="m-close-filters" type="button" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <select aria-label="Crop" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm"><option>Crop: All</option><option>Himsagar Mango</option><option>Red Tomato</option></select>
+        <select aria-label="Operator" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm"><option>Operator: All</option><option>Padma Valley Growers</option><option>Karim Agro Farm</option></select>
+        <select aria-label="District" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm"><option>District: All</option><option>Rajshahi</option><option>Bogura</option></select>
+        <select aria-label="Status" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm"><option>Status: All</option><option>Open</option><option>Dispatched</option><option>Delivered</option><option>Cancelled</option></select>
+        <div class="flex gap-2 pt-2">
+          <button id="m-apply-filters" type="button" class="flex-1 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-md">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Full-Screen / Bottom Sheet Batch Details -->
+    <div id="m-detail-sheet" hidden class="fixed inset-0 z-50 bg-light-surface-container-lowest flex flex-col">
+      <div class="px-page-margin h-14 border-b border-light-outline-variant flex items-center justify-between shrink-0">
+        <span class="font-mono text-label-sm text-light-on-surface-variant">BATCH-2026-0412</span>
+        <button id="m-close-detail" type="button" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <div class="flex-1 overflow-y-auto p-page-margin flex flex-col gap-4">
+        <img src="images/image_1.png" alt="Himsagar Mango" class="w-full h-44 object-cover rounded border border-light-outline-variant">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Open</span>
+          <h2 class="font-headline text-headline-sm mt-2">Rajshahi Himsagar Grade-A</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Tree-ripened Himsagar mangoes harvested from Rajshahi orchards, graded and packed in ventilated crates.</p>
+        </div>
+        <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5 font-body text-body-sm">
+          <p><strong>Operator:</strong> Rafiqul Islam · Padma Valley Growers (Verified)</p>
+          <p><strong>District &amp; Harvest:</strong> Rajshahi · 28 Dec 2026</p>
+          <p><strong>Price &amp; Min Order:</strong> ৳185/kg · Min 20 kg · Delivery ৳250</p>
+          <p><strong>Stock:</strong> 320 kg sold / 500 kg total (180 kg available)</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('m-ab-toggle');
+      const drawer = document.getElementById('m-ab-drawer');
+      toggle.addEventListener('click', () => { drawer.hidden = !drawer.hidden; });
+
+      const filterSheet = document.getElementById('m-filter-sheet');
+      document.getElementById('m-open-filters').addEventListener('click', () => { filterSheet.hidden = false; });
+      document.getElementById('m-close-filters').addEventListener('click', () => { filterSheet.hidden = true; });
+      document.getElementById('m-apply-filters').addEventListener('click', () => { filterSheet.hidden = true; });
+
+      const detailSheet = document.getElementById('m-detail-sheet');
+      document.querySelectorAll('.m-open-detail').forEach((b) => b.addEventListener('click', () => { detailSheet.hidden = false; }));
+      document.getElementById('m-close-detail').addEventListener('click', () => { detailSheet.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

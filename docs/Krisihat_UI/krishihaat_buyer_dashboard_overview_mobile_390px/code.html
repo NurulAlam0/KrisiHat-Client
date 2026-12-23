@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Buyer Dashboard (Mobile 390px) — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Dashboard Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-page-margin h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <button id="m-dash-toggle" type="button" aria-expanded="false" aria-controls="m-dash-drawer" aria-label="Open dashboard menu" class="w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center cursor-pointer">
+            <span id="m-dash-icon" class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <div>
+            <h1 class="font-headline text-headline-sm text-light-on-surface">Overview</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Welcome back, Tariqul</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-light-tertiary" aria-hidden="true"></span>
+          </button>
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">TH</span>
+        </div>
+      </div>
+
+      <!-- Mobile Dashboard Drawer (Buyer Role Only) -->
+      <nav id="m-dash-drawer" hidden aria-label="Buyer Mobile Navigation" class="border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-4 flex flex-col gap-1.5">
+        <a href="#overview" class="px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span>
+        </a>
+        <a href="#orders" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span><span>My Orders</span>
+        </a>
+        <a href="#payments" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Payment History</span>
+        </a>
+        <a href="../krishihaat-batches-mobile/HarvestBatchesMobile.html" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">eco</span><span>Browse Harvests</span>
+        </a>
+        <a href="#profile" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]">person</span><span>My Profile</span>
+        </a>
+        <div class="pt-3 mt-1 border-t border-light-outline-variant flex items-center justify-between">
+          <a href="../krishihaat-about-mobile/AboutMobile.html" class="font-label text-label-md text-light-on-surface-variant">Help &amp; Support</a>
+          <a href="../krishihaat-login-mobile/LoginMobile.html" class="font-label text-label-md text-error">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="overview" class="flex-1 px-page-margin py-6 flex flex-col gap-7">
+
+      <!-- 2-Column Summary Cards Grid -->
+      <section class="grid grid-cols-2 gap-3 items-stretch">
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Total Orders</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums">12</p>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Active Orders</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums">3</p>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Completed</span>
+          <p class="font-headline text-headline-md text-light-on-surface tabular-nums">8</p>
+        </article>
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Total Spent</span>
+          <p class="font-headline text-headline-md text-light-primary tabular-nums">৳14,680</p>
+        </article>
+      </section>
+
+      <!-- Stacked Quick Actions -->
+      <section class="flex flex-col gap-3">
+        <a href="../krishihaat-batches-mobile/HarvestBatchesMobile.html" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">eco</span></span>
+            <span class="font-title text-title-md text-light-on-surface">Browse Harvests</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-primary">arrow_forward</span>
+        </a>
+        <a href="#orders" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">shopping_bag</span></span>
+            <span class="font-title text-title-md text-light-on-surface">View My Orders</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-primary">arrow_forward</span>
+        </a>
+        <a href="#payments" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">receipt_long</span></span>
+            <span class="font-title text-title-md text-light-on-surface">Payment History</span>
+          </div>
+          <span class="material-symbols-outlined text-[20px] text-light-primary">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Recent Orders (Stacked Order Cards) -->
+      <section id="orders" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Recent Orders</h2>
+          <a href="#orders" class="font-label text-label-md text-light-primary">View All →</a>
+        </div>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="images/image_1.png" alt="Himsagar Mango" class="w-11 h-11 rounded object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface">Himsagar Mango</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">#KH-2026-418</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Confirmed</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant font-body text-body-sm">
+            <span class="text-light-on-surface-variant tabular-nums">10 kg · 14 Dec 2026</span>
+            <span class="font-bold text-light-on-surface tabular-nums">৳1,280</span>
+          </div>
+          <a href="../krishihaat-batch-detail-mobile/BatchDetailMobile.html" class="w-full py-2 rounded border border-light-primary text-center font-label text-label-md text-light-primary">View Details</a>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="images/image_2.png" alt="Fresh Red Tomato" class="w-11 h-11 rounded object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface">Fresh Red Tomato</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">#KH-2026-402</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Pending</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant font-body text-body-sm">
+            <span class="text-light-on-surface-variant tabular-nums">8 kg · 09 Dec 2026</span>
+            <span class="font-bold text-light-on-surface tabular-nums">৳600</span>
+          </div>
+          <a href="../krishihaat-batch-detail-mobile/BatchDetailMobile.html" class="w-full py-2 rounded border border-light-primary text-center font-label text-label-md text-light-primary">View Details</a>
+        </article>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <img src="images/image_3.png" alt="Seasonal Lychee" class="w-11 h-11 rounded object-cover border border-light-outline-variant">
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface">Seasonal Lychee</h3>
+                <p class="font-mono text-mono-sm text-light-on-surface-variant">#KH-2026-375</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Completed</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant font-body text-body-sm">
+            <span class="text-light-on-surface-variant tabular-nums">5 kg · 22 Nov 2026</span>
+            <span class="font-bold text-light-on-surface tabular-nums">৳1,180</span>
+          </div>
+          <a href="../krishihaat-batch-detail-mobile/BatchDetailMobile.html" class="w-full py-2 rounded border border-light-primary text-center font-label text-label-md text-light-primary">View Details</a>
+        </article>
+      </section>
+
+      <!-- Upcoming Harvests -->
+      <section class="flex flex-col gap-3 pb-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Upcoming Harvests</h2>
+          <a href="../krishihaat-batches-mobile/HarvestBatchesMobile.html" class="font-label text-label-md text-light-primary">Explore All →</a>
+        </div>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <img src="images/image_1.png" alt="Himsagar Mango" class="w-full aspect-[4/3] object-cover block">
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-sm uppercase text-light-primary">Rajshahi</span>
+              <h3 class="font-headline text-headline-sm text-light-on-surface">Himsagar Mango</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">15 Jun 2027 · <strong class="text-light-primary tabular-nums">৳120/kg</strong></p>
+            </div>
+            <a href="../krishihaat-batch-detail-mobile/BatchDetailMobile.html" class="px-3.5 py-2 rounded border border-light-primary font-label text-label-md text-light-primary shrink-0">View Harvest</a>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('m-dash-toggle');
+      const drawer = document.getElementById('m-dash-drawer');
+      const icon = document.getElementById('m-dash-icon');
+      toggle.addEventListener('click', function () {
+        const open = !drawer.hidden;
+        drawer.hidden = open;
+        toggle.setAttribute('aria-expanded', String(!open));
+        icon.textContent = open ? 'menu' : 'close';
+      });
+    })();
+  </script>
+
+
+</body></html>

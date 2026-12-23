@@ -1,0 +1,508 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Harvest Batch — Operator Dashboard — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Fixed Left Sidebar (Screen 10 Operator Shell, Add New Batch Active) -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-6 flex items-center border-b border-light-outline-variant">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <nav aria-label="Operator Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="#add-batch-top" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span>Add New Batch</span>
+        </a>
+        <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html#my-batches" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>My Batches</span>
+        </a>
+        <a href="#profile" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="px-4 py-5 border-t border-light-outline-variant flex flex-col gap-4">
+        <a href="../krishihaat-about-desktop/AboutDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">RI</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-light-on-surface truncate">Rafiqul Islam</p>
+            <p class="font-label text-label-sm text-light-primary flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span>Verified Operator</span>
+            </p>
+          </div>
+        </div>
+        <a href="../krishihaat-login-desktop/LoginDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-error font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1160px] mx-auto px-6 sm:px-10 py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html" class="hover:text-light-primary">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface font-bold" aria-current="page">Add New Batch</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add New Harvest Batch</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Share your upcoming harvest with buyers across Bangladesh.</p>
+          </div>
+
+          <div class="shrink-0">
+            <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html#my-batches" class="inline-flex items-center gap-2 px-4 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>My Batches</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="add-batch-top" class="flex-1 max-w-[1160px] w-full mx-auto px-6 sm:px-10 py-8 flex flex-col gap-6">
+
+        <!-- Success Confirmation Banner (Hidden until submit) -->
+        <section id="batch-success-banner" hidden class="rounded-md bg-light-secondary-container border border-light-primary/30 p-5 flex items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">Harvest batch created</h2>
+              <p class="font-body text-body-sm text-light-on-secondary-container">Your new batch is now saved and ready for buyers to discover.</p>
+            </div>
+          </div>
+          <a href="../krishihaat-batch-detail-desktop/BatchDetailDesktop.html" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md shrink-0">View Created Batch</a>
+        </section>
+
+        <!-- 2. Two-Column Form + Live Summary Preview -->
+        <form id="add-batch-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+          <!-- Main Column: Crop & Harvest Information -->
+          <div class="lg:col-span-7 rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-7 flex flex-col gap-6">
+
+            <!-- Group 1: Crop & Details -->
+            <div class="flex flex-col gap-5 pb-6 border-b border-light-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Crop &amp; Harvest Details</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Choose an active crop and describe this harvest batch.</p>
+              </div>
+
+              <!-- Crop -->
+              <div class="flex flex-col gap-1.5">
+                <label for="batch-crop" class="font-label text-label-md text-light-on-surface">Crop <span class="text-error">*</span></label>
+                <select id="batch-crop" required class="h-11 px-3.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
+                  <option value>Select a crop</option>
+                  <option value="Himsagar Mango (Fruit)">Himsagar Mango (Fruit)</option>
+                  <option value="Fresh Red Tomato (Vegetable)">Fresh Red Tomato (Vegetable)</option>
+                  <option value="Premium Green Chili (Spice &amp; Vegetable)">Premium Green Chili (Spice &amp; Vegetable)</option>
+                  <option value="Dinajpur Lychee (Fruit)">Dinajpur Lychee (Fruit)</option>
+                  <option value="Munshiganj Potato (Vegetable)">Munshiganj Potato (Vegetable)</option>
+                  <option value="Sweet Pumpkin (Vegetable)">Sweet Pumpkin (Vegetable)</option>
+                </select>
+                <p id="err-crop" hidden class="font-body text-body-sm text-error">Please select an active crop.</p>
+              </div>
+
+              <!-- Batch Title -->
+              <div class="flex flex-col gap-1.5">
+                <label for="batch-title" class="font-label text-label-md text-light-on-surface">Batch Title <span class="text-error">*</span></label>
+                <input id="batch-title" type="text" required value="Rajshahi Premium Himsagar Mango" placeholder="e.g. Premium Organic Mango Harvest" class="h-11 px-3.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
+                <p id="err-title" hidden class="font-body text-body-sm text-error">Batch title is required.</p>
+              </div>
+
+              <!-- Description -->
+              <div class="flex flex-col gap-1.5">
+                <label for="batch-desc" class="font-label text-label-md text-light-on-surface">Description <span class="text-error">*</span></label>
+                <textarea id="batch-desc" rows="4" required placeholder="Describe the crop, growing conditions and harvest details..." class="p-3.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">Tree-ripened Himsagar mangoes grown with natural compost in Rajshahi orchards, hand-picked at peak sweetness.</textarea>
+                <p id="err-desc" hidden class="font-body text-body-sm text-error">Please add a short description of the crop and harvest.</p>
+              </div>
+            </div>
+
+            <!-- Group 2: Batch Image -->
+            <div class="flex flex-col gap-4 pb-6 border-b border-light-outline-variant">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Batch Image</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Accepted formats: JPG, PNG, WebP (configurable max file size).</p>
+              </div>
+
+              <div class="rounded-md border border-dashed border-light-outline bg-light-surface-container-low p-5 flex flex-col sm:flex-row items-center gap-4">
+                <img id="upload-thumb" src="images/image_1.png" alt="Selected batch preview" class="w-24 h-20 rounded object-cover border border-light-outline-variant shrink-0">
+                <div class="flex-1 min-w-0 text-center sm:text-left">
+                  <p id="upload-filename" class="font-title text-title-md text-light-on-surface truncate">himsagar-mango-harvest.jpg</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Drag and drop an image here, or browse from your device.</p>
+                  <div class="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <label for="batch-image-input" class="px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Browse Files</label>
+                    <input id="batch-image-input" type="file" accept="image/*" class="sr-only">
+                    <button id="replace-img-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md cursor-pointer">Replace</button>
+                    <button id="remove-img-btn" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-error font-label text-label-md cursor-pointer">Remove</button>
+                  </div>
+                </div>
+              </div>
+              <p id="err-image" hidden class="font-body text-body-sm text-error">Please upload a valid batch image.</p>
+            </div>
+
+            <!-- Group 3: Location, Schedule & Quantities -->
+            <div class="flex flex-col gap-5">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Location, Schedule &amp; Pricing</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Set your growing district, expected harvest date, and order limits.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- District -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="batch-district" class="font-label text-label-md text-light-on-surface">District <span class="text-error">*</span></label>
+                  <input id="batch-district" list="bd-districts" required value="Rajshahi" placeholder="Select growing district" class="h-11 px-3.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md">
+                  <datalist id="bd-districts">
+                    <option value="Rajshahi"></option>
+                    <option value="Bogura"></option>
+                    <option value="Dinajpur"></option>
+                    <option value="Rangpur"></option>
+                    <option value="Jessore"></option>
+                    <option value="Tangail"></option>
+                    <option value="Chattogram"></option>
+                    <option value="Munshiganj"></option>
+                    <option value="Sylhet"></option>
+                    <option value="Cumilla"></option>
+                    <option value="Khulna"></option>
+                    <option value="Mymensingh"></option>
+                  </datalist>
+                  <p id="err-district" hidden class="font-body text-body-sm text-error">Please select a growing district.</p>
+                </div>
+
+                <!-- Harvest Date -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="batch-date" class="font-label text-label-md text-light-on-surface">Harvest Date <span class="text-error">*</span></label>
+                  <input id="batch-date" type="date" min="2026-12-20" value="2027-06-15" required class="h-11 px-3.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums">
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Format: YYYY-MM-DD · Future date only.</span>
+                  <p id="err-date" hidden class="font-body text-body-sm text-error">Harvest date must be in the future.</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- Total Quantity (kg) -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="batch-qty" class="font-label text-label-md text-light-on-surface">Total Quantity <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <input id="batch-qty" type="number" min="1" value="800" required placeholder="Enter total available quantity" class="w-full h-11 pl-3.5 pr-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label text-label-sm text-light-on-surface-variant">kg</span>
+                  </div>
+                  <p id="err-qty" hidden class="font-body text-body-sm text-error">Quantity must be a positive number.</p>
+                </div>
+
+                <!-- Price per Kg (BDT) -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="batch-price" class="font-label text-label-md text-light-on-surface">Price per Kg (BDT) <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 font-label text-label-md text-light-on-surface-variant">৳</span>
+                    <input id="batch-price" type="number" min="1" value="128" required class="w-full h-11 pl-8 pr-11 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label text-label-sm text-light-on-surface-variant">/kg</span>
+                  </div>
+                  <p id="err-price" hidden class="font-body text-body-sm text-error">Price must be a valid positive amount.</p>
+                </div>
+
+                <!-- Minimum Order (kg) -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="batch-min" class="font-label text-label-md text-light-on-surface">Minimum Order <span class="text-error">*</span></label>
+                  <div class="relative">
+                    <input id="batch-min" type="number" min="1" value="5" required class="w-full h-11 pl-3.5 pr-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md tabular-nums">
+                    <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label text-label-sm text-light-on-surface-variant">kg</span>
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Buyers cannot order below this quantity.</span>
+                  <p id="err-min" hidden class="font-body text-body-sm text-error">Must be positive and not exceed total quantity.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end gap-3">
+              <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html#my-batches" class="px-5 py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary font-label text-label-lg">Cancel</a>
+              <button id="submit-batch-btn" type="submit" class="px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg cursor-pointer transition-colors duration-state-change">Create Harvest Batch</button>
+            </div>
+          </div>
+
+          <!-- Side Column: Live Batch Summary Preview -->
+          <aside aria-label="Batch Summary Preview" class="lg:col-span-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden lg:sticky lg:top-28">
+            <div class="px-6 py-4 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Batch Summary Preview</h2>
+              <span class="font-label text-label-sm text-light-primary">Live Preview</span>
+            </div>
+
+            <div class="p-6 flex flex-col gap-5">
+              <div class="rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-low aspect-[16/10]">
+                <img id="preview-img" src="images/image_1.png" alt="Batch preview" class="w-full h-full object-cover">
+              </div>
+
+              <div>
+                <span id="preview-crop" class="font-label text-label-sm uppercase text-light-primary">Himsagar Mango (Fruit)</span>
+                <h3 id="preview-title" class="font-headline text-headline-sm text-light-on-surface mt-0.5">Rajshahi Premium Himsagar Mango</h3>
+              </div>
+
+              <dl class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-light-on-surface-variant">Growing District</dt>
+                  <dd id="preview-district" class="font-bold text-light-on-surface">Rajshahi</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-light-on-surface-variant">Expected Harvest Date</dt>
+                  <dd id="preview-date" class="font-bold text-light-on-surface tabular-nums">15 Jun 2027</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-light-on-surface-variant">Total Quantity</dt>
+                  <dd id="preview-qty" class="font-bold text-light-on-surface tabular-nums">800 kg</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-light-on-surface-variant">Price per Kg</dt>
+                  <dd id="preview-price" class="font-bold text-light-primary tabular-nums">৳128 / kg</dd>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4">
+                  <dt class="text-light-on-surface-variant">Minimum Order</dt>
+                  <dd id="preview-min" class="font-bold text-light-on-surface tabular-nums">5 kg</dd>
+                </div>
+              </dl>
+
+              <!-- Indicative Calculation -->
+              <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Estimated value at full quantity (Total kg × Price/kg)</span>
+                <p id="preview-estimate" class="font-headline text-headline-md text-light-primary tabular-nums">৳102,400</p>
+                <span class="font-body text-body-sm text-light-on-surface-variant">Indicative estimate only; not guaranteed revenue.</span>
+              </div>
+            </div>
+          </aside>
+
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const cropEl = document.getElementById('batch-crop');
+      const titleEl = document.getElementById('batch-title');
+      const descEl = document.getElementById('batch-desc');
+      const distEl = document.getElementById('batch-district');
+      const dateEl = document.getElementById('batch-date');
+      const qtyEl = document.getElementById('batch-qty');
+      const priceEl = document.getElementById('batch-price');
+      const minEl = document.getElementById('batch-min');
+
+      // Pre-select first real crop for live preview
+      cropEl.value = 'Himsagar Mango (Fruit)';
+
+      function updatePreview() {
+        document.getElementById('preview-crop').textContent = cropEl.value || 'Select a crop';
+        document.getElementById('preview-title').textContent = titleEl.value.trim() || 'Untitled Harvest Batch';
+        document.getElementById('preview-district').textContent = distEl.value.trim() || '—';
+        document.getElementById('preview-date').textContent = dateEl.value || '—';
+        const q = Number(qtyEl.value) || 0;
+        const p = Number(priceEl.value) || 0;
+        const m = Number(minEl.value) || 0;
+        document.getElementById('preview-qty').textContent = q + ' kg';
+        document.getElementById('preview-price').textContent = '৳' + p + ' / kg';
+        document.getElementById('preview-min').textContent = m + ' kg';
+        document.getElementById('preview-estimate').textContent = '৳' + (q * p).toLocaleString('en-US');
+      }
+
+      [cropEl, titleEl, distEl, dateEl, qtyEl, priceEl, minEl].forEach((el) => {
+        el.addEventListener('input', updatePreview);
+        el.addEventListener('change', updatePreview);
+      });
+
+      const imgInput = document.getElementById('batch-image-input');
+      const thumb = document.getElementById('upload-thumb');
+      const prevImg = document.getElementById('preview-img');
+      const fname = document.getElementById('upload-filename');
+      let hasImage = true;
+
+      imgInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        hasImage = true;
+        fname.textContent = file.name;
+        const url = URL.createObjectURL(file);
+        thumb.src = url;
+        prevImg.src = url;
+        document.getElementById('err-image').hidden = true;
+      });
+      document.getElementById('replace-img-btn').addEventListener('click', () => imgInput.click());
+      document.getElementById('remove-img-btn').addEventListener('click', () => {
+        hasImage = false;
+        fname.textContent = 'No image selected';
+        thumb.removeAttribute('src');
+      });
+
+      const form = document.getElementById('add-batch-form');
+      const submitBtn = document.getElementById('submit-batch-btn');
+      const successBanner = document.getElementById('batch-success-banner');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const showErr = (id, cond) => { document.getElementById(id).hidden = !cond; if (cond) valid = false; };
+
+        showErr('err-crop', !cropEl.value);
+        showErr('err-title', !titleEl.value.trim());
+        showErr('err-desc', !descEl.value.trim());
+        showErr('err-image', !hasImage);
+        showErr('err-district', !distEl.value.trim());
+        showErr('err-date', !dateEl.value || dateEl.value <= '2026-12-19');
+        const q = Number(qtyEl.value);
+        const p = Number(priceEl.value);
+        const m = Number(minEl.value);
+        showErr('err-qty', !(q > 0));
+        showErr('err-price', !(p > 0));
+        showErr('err-min', !(m > 0 && m <= q));
+
+        if (!valid) return;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Creating Batch...';
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Create Harvest Batch';
+          successBanner.hidden = false;
+          successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 400);
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,694 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Management — Admin Dashboard — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Fixed Admin Sidebar (Screen 14 Shell, Manage Crops Active) -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-6 flex items-center border-b border-light-outline-variant">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <nav aria-label="Admin Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-admin-dashboard-desktop/AdminDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="#crops-top" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          <span>Manage Crops</span>
+        </a>
+        <a href="/dashboard/admin/users" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Manage Users</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">5</span>
+        </a>
+        <a href="/dashboard/admin/batches" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>All Batches</span>
+        </a>
+        <a href="/dashboard/admin/transactions" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Transactions</span>
+        </a>
+        <a href="#profile" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="px-4 py-5 border-t border-light-outline-variant flex flex-col gap-4">
+        <a href="../krishihaat-about-desktop/AboutDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">TI</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-light-on-surface truncate">Tariqul Islam</p>
+            <p class="font-label text-label-sm text-light-primary flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">admin_panel_settings</span>
+              <span>Admin</span>
+            </p>
+          </div>
+        </div>
+        <a href="../krishihaat-login-desktop/LoginDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-error font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 1. Page Header -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1160px] mx-auto px-6 sm:px-10 py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <a href="../krishihaat-admin-dashboard-desktop/AdminDashboardDesktop.html" class="hover:text-light-primary">Admin</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface font-bold" aria-current="page">Manage Crops</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Crop Management</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Manage the crops available to farming operators.</p>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0">
+            <button id="open-add-crop" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span>Add New Crop</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="crops-top" class="flex-1 max-w-[1160px] w-full mx-auto px-6 sm:px-10 py-8 flex flex-col gap-6">
+
+        <!-- Success Toast Banner -->
+        <div id="crop-toast" hidden role="status" class="rounded-md bg-light-primary-container border border-light-primary/30 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-light-on-primary-container font-body text-body-sm font-bold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span id="crop-toast-msg">Crop created successfully.</span>
+          </div>
+          <button id="close-toast" type="button" aria-label="Dismiss message" class="text-light-on-primary-container cursor-pointer"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+
+        <!-- 2. Summary Cards (3 Compact Cards) -->
+        <section aria-label="Crop Master Summary" class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Crops</span>
+              <p id="stat-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums">11</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">eco</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Active Crops</span>
+              <p id="stat-active" class="font-headline text-headline-lg text-light-primary tabular-nums">9</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">check_circle</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Inactive Crops</span>
+              <p id="stat-inactive" class="font-headline text-headline-lg text-light-on-surface-variant tabular-nums">2</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">pause_circle</span></span>
+          </article>
+        </section>
+
+        <!-- 3. Search & Filters Toolbar -->
+        <section aria-label="Filter Crops" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="crop-search" type="search" placeholder="Search by crop name..." class="w-full h-10 pl-10 pr-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+          </div>
+
+          <select id="category-filter" aria-label="Filter by category" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="all">Category: All</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Grains &amp; Rice">Grains &amp; Rice</option>
+            <option value="Spices">Spices</option>
+          </select>
+
+          <select id="season-filter" aria-label="Filter by season" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="all">Season: All</option>
+            <option value="Summer">Summer</option>
+            <option value="Winter">Winter</option>
+            <option value="Monsoon">Monsoon</option>
+            <option value="Year-round">Year-round</option>
+          </select>
+
+          <select id="status-filter" aria-label="Filter by status" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="all">Status: All</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+
+          <select id="sort-crops" aria-label="Sort crops" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="az">Sort: Name A–Z</option>
+            <option value="za">Sort: Name Z–A</option>
+            <option value="recent">Sort: Recently Added</option>
+          </select>
+
+          <button id="clear-filters" type="button" class="h-10 px-3.5 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+            Clear Filters
+          </button>
+        </section>
+
+        <!-- 4. Crop Management Table -->
+        <section aria-label="Crop Master List" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+          <div class="px-5 py-3.5 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-4">
+            <p id="results-count" class="font-body text-body-sm text-light-on-surface-variant">Showing 1–9 of 11 crops</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Page <span id="current-page-label">1</span> of <span id="total-pages-label">2</span></p>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm uppercase text-light-on-surface-variant">
+                  <th class="py-3 px-5">Crop</th>
+                  <th class="py-3 px-4">Category</th>
+                  <th class="py-3 px-4">Season</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4">Created</th>
+                  <th class="py-3 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="crops-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Search State -->
+          <div id="empty-filter-state" hidden class="px-6 py-12 text-center flex flex-col items-center gap-3">
+            <span class="w-12 h-12 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[24px]">search_off</span>
+            </span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface">No matching crops found</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-md">No crops match your current search or filter selection.</p>
+            <button id="empty-clear-btn" type="button" class="mt-1 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Clear Filters</button>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="pagination-bar" class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-4">
+            <span class="font-body text-body-sm text-light-on-surface-variant">9 records per page</span>
+            <div class="flex items-center gap-2">
+              <button id="prev-page" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md disabled:opacity-40 cursor-pointer">Previous</button>
+              <button id="next-page" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md disabled:opacity-40 cursor-pointer">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 5 & 6. Add / Edit Crop Modal -->
+  <div id="crop-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="crop-modal-title">
+    <div class="w-full max-w-lg rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col">
+      <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between">
+        <h2 id="crop-modal-title" class="font-headline text-headline-sm text-light-on-surface">Add New Crop</h2>
+        <button id="close-crop-modal" type="button" aria-label="Close modal" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+      <form id="crop-form" class="p-6 flex flex-col gap-4" novalidate>
+        <div>
+          <label for="f-crop-name" class="block font-label text-label-md text-light-on-surface mb-1">Crop Name <span class="text-error">*</span></label>
+          <input id="f-crop-name" type="text" placeholder="e.g. Himsagar Mango" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+          <p id="err-crop-name" hidden class="mt-1 font-body text-body-sm text-error">Crop name is required.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="f-crop-category" class="block font-label text-label-md text-light-on-surface mb-1">Category <span class="text-error">*</span></label>
+            <select id="f-crop-category" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+              <option value>Select category</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Grains &amp; Rice">Grains &amp; Rice</option>
+              <option value="Spices">Spices</option>
+            </select>
+            <p id="err-crop-cat" hidden class="mt-1 font-body text-body-sm text-error">Please select a category.</p>
+          </div>
+          <div>
+            <label for="f-crop-season" class="block font-label text-label-md text-light-on-surface mb-1">Season <span class="text-error">*</span></label>
+            <select id="f-crop-season" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+              <option value>Select season</option>
+              <option value="Summer">Summer</option>
+              <option value="Winter">Winter</option>
+              <option value="Monsoon">Monsoon</option>
+              <option value="Year-round">Year-round</option>
+            </select>
+            <p id="err-crop-season" hidden class="mt-1 font-body text-body-sm text-error">Please select a season.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="block font-label text-label-md text-light-on-surface mb-1.5">Crop Image <span class="text-error">*</span></span>
+          <div class="rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low p-4 flex items-center gap-4">
+            <img id="f-img-preview" src="images/image_1.png" alt="Crop preview" class="w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-2">
+              <p id="f-img-name" class="font-body text-body-sm text-light-on-surface-variant truncate">crop_himsagar_mango.jpg</p>
+              <div class="flex items-center gap-2">
+                <label class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-sm cursor-pointer">
+                  <span>Replace</span>
+                  <input id="f-crop-image" type="file" accept="image/*" class="sr-only">
+                </label>
+                <button id="f-remove-img" type="button" class="px-3 py-1.5 rounded border border-light-outline-variant text-error font-label text-label-sm cursor-pointer">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-light-outline-variant flex items-center justify-end gap-3">
+          <button id="cancel-crop-modal" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface cursor-pointer">Cancel</button>
+          <button id="submit-crop-btn" type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-md cursor-pointer">Create Crop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7 & 8. Confirmation / Restriction Modal -->
+  <div id="confirm-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span id="confirm-icon-wrap" class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+          <span id="confirm-icon" class="material-symbols-outlined text-[22px]">warning</span>
+        </span>
+        <div>
+          <h2 id="confirm-title" class="font-headline text-headline-sm text-light-on-surface">Deactivate Crop?</h2>
+          <p id="confirm-body" class="mt-1 font-body text-body-sm text-light-on-surface-variant"></p>
+        </div>
+      </div>
+      <div id="confirm-blocked-note" hidden class="rounded bg-error/10 border border-error/30 p-3 font-body text-body-sm text-error">
+        This crop is already associated with active or historical harvest batches and cannot be deleted. You can deactivate it instead so operators cannot select it for new batches.
+      </div>
+      <div class="pt-2 flex items-center justify-end gap-3">
+        <button id="confirm-cancel" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-action" type="button" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="20af857d4fe0b7a3===../../images/hero_bangladesh_harvest.jpg|||6617bdd8a5c602d3===../../images/crop_chattogram_papaya.jpg|||be5ff95b988eded5===../../images/crop_dinajpur_lychee.jpg|||7c626abc05e5336e===../../images/crop_red_tomato.jpg|||74e8c3bb1a00f891===../../images/crop_himsagar_mango.jpg|||c9c31b0c6f455134===../../images/crop_jessore_cauliflower.jpg|||13e862c2c828251f===../../images/crop_munshiganj_potato.jpg|||ab8dacfef59be96c===../../images/crop_green_chili.jpg|||e8af4166f090fd92===../../images/crop_rangpur_pumpkin.jpg|||48548add2231c239===../../images/crop_tangail_pineapple.jpg|||6e5c11a90e8b30ee===../../images/batches_hero_strip.jpg|||74e8c3bb1a00f891===../../images/crop_himsagar_mango.jpg">
+    (function () {
+      let CROPS = [
+        { id: 1, name: 'Aman Rice', category: 'Grains & Rice', season: 'Monsoon', status: 'Active', created: '12 Oct 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrCFXtPKWT76DLK1DGoEN69xygFOX4LzcdfT-r0pwSQdBoQPr3cGc9y9S-7Jrb8AloieJxesFXlj54asJmjc43BPGBnB_iAN2t09sxc_6zTxFLe_Q8DWPQ5MvxMo-2PcOdaq7Wb6437aLt1dUVkIAaGA0l-aaiibvuID2vlXSrlFJXeGq2GMx9JDPdzsl6BYwEduGbHc0jvFaCJGYKIkwdfbhDCOSyrX5UdbSIqJs00XE9gBuwxSWL7a9Czt4nW17n4YgQ', batches: 18 },
+        { id: 2, name: 'Chattogram Papaya', category: 'Fruits', season: 'Year-round', status: 'Active', created: '18 Oct 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrD4W8cI3os-YP2NLRYHBBtxYDvfd1oW9-Z_dFmyRBnbHDEVAC4K6cpB2tcdXB9SfrA1oZLsqf-I89RSaFeLr1_TEZwcEfUenSFVW3qz18glO8S21BB0-lkibRVwpqilbXFX1R4HuTCXx-VHpXXzFjfOul-S5bB0XEXeujlQcaRrufYN8zHvUn2yzDDC2iRGI3V6argDoXQPnt1efkAsFB2PNtVWpPVxPfa3fHXihGwx8KMK2dPQPpr_BMxAfA7ubDkx', batches: 6 },
+        { id: 3, name: 'Dinajpur Lychee', category: 'Fruits', season: 'Summer', status: 'Active', created: '22 Oct 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrDLfUTEhsoX992rPsWA3mCmC5rIPiVLMROUagt-YqUPi7vFJgffoEMWtXuZhPZIl80UiObVa0oZ38pM3zk6m4AHz50k_TxsQCS0oPpDzeKImM2ZxuJ3luRMVnmjoFUoa_rYwb6afKW6CdRq8fp2aCmCXgnjgyzItZS_xfrlo-rzIEp7h6TJPfYrBf-nOR3RGyuobL18iJOApcUWbbNW700rs31rj-lzt0gNnnoseWg-YVl7Zh_irL92kZsXBqik2g', batches: 14 },
+        { id: 4, name: 'Fresh Red Tomato', category: 'Vegetables', season: 'Winter', status: 'Active', created: '29 Oct 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAUwtyzI2yz9PwuUqZfrn8Sd2Vx91GygQbC7UXSoJZPvnLGRUHOpp5oIY1KqAnZd43oBVA63m9EvxKTqgjtnYFfl0cSZ6U36-nvsIKbtdMnKYNve4CUNa07irwvfipiPBeJUO-1Dc7PD9JVPIF-L-VeUILYLh4j8NVH-HawBv4gNRy9bhc3xdvXQ7fvlhJuGvIYlClOPfwj-2ZEhcCI_QEQwNH8loXQcH5xFy5h2X_yWYi7CPInNUJ-rg', batches: 21 },
+        { id: 5, name: 'Himsagar Mango', category: 'Fruits', season: 'Summer', status: 'Active', created: '04 Nov 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBRqdDp0tENmCyYZfP8uwqOJGtaduYrCsGiz8Q6KuMU6eoA-cu4Yxl7rW4n30eIGXVbexe04cABm7s9lfG-Qj6Yd35iJI5oKhu3Tcj8SCyKEJCQmGwlcB1UW3uI2KY9W-dA6gDICEE96x3dgvCWNVCt1Si-8kFc-v-PUarAtl6sDM6kGpuFXCrblsFSsfPhnyGb0inaOCEc-ma1SrvIPciZfcW2XUw5_AuFPamGXVDf7jaugyErhlfmFVcnNea7', batches: 24 },
+        { id: 6, name: 'Jessore Cauliflower', category: 'Vegetables', season: 'Winter', status: 'Active', created: '09 Nov 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrDjQmJKJC7Ro7KLY65IjZm_ClPLUU3xibCS_irvEPDMmEUlJNnczW5py5JdjmctKSuFe7azInaZNyBPkdNE-1rFvKQzaR5tkSf7hMnHNfSJmAqytFhpq6hlH4iF8PYUgLg-6PLN4DI4kNczJlSbiETh_8-KcmeJrzDAkyb2w7SQ0FRMPm6j8J3VG-Dn8qHQf8rVDfCpr9yLXJ0nt_oSN6C4662UBMu594tINzu29ZDQJyLGG_-q07jzxegl8K0RM0wh0kw', batches: 11 },
+        { id: 7, name: 'Munshiganj Potato', category: 'Vegetables', season: 'Winter', status: 'Active', created: '14 Nov 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrDd3FkURvCCM06ms2h8gPxohlC73Dua6bKUoWW6SvA6fltnn66yI-5x7ve0aRObtzdIXpFf8dhm1UyvmWjPVF9CKQDnR_iBmhzI76ad8-_k6b43TuRYDH_DrvPdxoovoW4YpBcwOj5a9V_0si6-1-x0H1NXsBG4wk7b7IjsCZyFQFw0g2iGct9h7reYPIgRGHe1ZlrJDVEEhNX3M-yjKJLrVNK2Dar8_UlaMXXhjTe8ELvC1M5UfdOBqwZ-u9ELiXvG', batches: 19 },
+        { id: 8, name: 'Premium Green Chili', category: 'Spices', season: 'Year-round', status: 'Active', created: '20 Nov 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAzZVRs6Upb7Vu_Q3FQVk57Pt0mToSDN6SOJOZnjsXC5PXadkjypoutsO58Y14jQAzk_orIOgiJ-F7S2KUJnWNsbxGzixGZFgoBkvexeiXiGolrY5eH4T9N8JITBzpbN2Et7nfcEwjEtoBWYulTy4jiz9rDLzYKa7WidphXCwdAFyuxUv4VF2oOPcM_vTnB-o_ow8O2krtpuU7bHDxZvKF-0ZY-WTp9eqWJiBpcuIs78WEI4gM4K0uQE8TZ', batches: 15 },
+        { id: 9, name: 'Rangpur Sweet Pumpkin', category: 'Vegetables', season: 'Winter', status: 'Inactive', created: '27 Nov 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBp_c482PxS9KrxIC-KlxRa0mQWTX11WovPl1WjQBK9AJ2uTsRBTmwgroBfL0kTRDE5JnAFlzlVcvpMsF64BqQAgQrVnd7nen3FDDLjFQjqr7Y4gLqPkhhtWwfa4QJ5wWo2nKjkPVFVRP5MWe1jr3BpH8vHK9Q5jM4oNgUkVuSXpNsKkVTwOfP37uREgvqzoZGub2hDmcYFeqzZIuQP3f7Ylr70NvGec5XegVLxQtjFw9rPDMPFmVeJ0szE5Kp1HQ', batches: 4 },
+        { id: 10, name: 'Tangail Pineapple', category: 'Fruits', season: 'Monsoon', status: 'Active', created: '03 Dec 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBfl7vNY5LTKIR08aghaVjh24ppS7tzD4dbHCwZcRNfU75kLhFSxcjLO003He5oNCdOSGmpMJdidHH3Mg91xXnWH9L-ygMd35AfuNZwSpSjNRbyah2pJFBivecJis0UCpizUysHFhAbCZ3lh9sGdflc3nIV9YLJpCFm9pg6-7kxZHDOfHQ1OcpE-Zg7phfhW9IoiXq7m3H3bcpy4qeP5KrOb7t3Lm01ija28umHhQLNp0Ya1epS2AmGyt5P9SM9uA7S', batches: 9 },
+        { id: 11, name: 'Bogura Red Onion', category: 'Spices', season: 'Winter', status: 'Inactive', created: '11 Dec 2026', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrC5ucJOf1yciVPEKlsZMTESt0ODtihw9Z_bpDV5PIdlpJ7v-hO_sjWYkz2Pk_xouo3nYX74yEZmHfMpbhTwtriZjG-QOwOhYRQMqRV1XvsLu46DdrYyQ6wvwblaIuwaqV6OOzSP9Zbz0Y0lb-gAHz5-N44QJcg6Edv5mb9Ga2gW1ZReClgrQ69mYXE9g4KOsT2SivRHP3pqjEoJqgX75c4uh1JlRIA9xCDBBIhWnKWNAARBwVCN5AVW5-n15RA', batches: 0 }
+      ];
+
+      const PAGE_SIZE = 9;
+      let currentPage = 1;
+      let editingId = null;
+
+      const searchEl = document.getElementById('crop-search');
+      const catEl = document.getElementById('category-filter');
+      const seasonEl = document.getElementById('season-filter');
+      const statusEl = document.getElementById('status-filter');
+      const sortEl = document.getElementById('sort-crops');
+      const tbody = document.getElementById('crops-tbody');
+      const emptyEl = document.getElementById('empty-filter-state');
+      const paginationBar = document.getElementById('pagination-bar');
+      const resultsCountEl = document.getElementById('results-count');
+      const currentPageLabel = document.getElementById('current-page-label');
+      const totalPagesLabel = document.getElementById('total-pages-label');
+      const prevBtn = document.getElementById('prev-page');
+      const nextBtn = document.getElementById('next-page');
+      const toastEl = document.getElementById('crop-toast');
+      const toastMsg = document.getElementById('crop-toast-msg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.hidden = false;
+      }
+      document.getElementById('close-toast').addEventListener('click', () => { toastEl.hidden = true; });
+
+      function updateStats() {
+        document.getElementById('stat-total').textContent = String(CROPS.length);
+        document.getElementById('stat-active').textContent = String(CROPS.filter((c) => c.status === 'Active').length);
+        document.getElementById('stat-inactive').textContent = String(CROPS.filter((c) => c.status === 'Inactive').length);
+      }
+
+      function getFiltered() {
+        const q = searchEl.value.trim().toLowerCase();
+        const cat = catEl.value;
+        const sea = seasonEl.value;
+        const st = statusEl.value;
+        const sort = sortEl.value;
+
+        const list = CROPS.filter((c) => {
+          if (q && !c.name.toLowerCase().includes(q)) return false;
+          if (cat !== 'all' && c.category !== cat) return false;
+          if (sea !== 'all' && c.season !== sea) return false;
+          if (st !== 'all' && c.status !== st) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'za') return b.name.localeCompare(a.name);
+          if (sort === 'recent') return b.id - a.id;
+          return a.name.localeCompare(b.name);
+        });
+        return list;
+      }
+
+      function render() {
+        updateStats();
+        const filtered = getFiltered();
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        if (total === 0) {
+          tbody.innerHTML = '';
+          emptyEl.hidden = false;
+          paginationBar.hidden = true;
+          resultsCountEl.textContent = 'Showing 0 crops';
+          currentPageLabel.textContent = '0';
+          totalPagesLabel.textContent = '0';
+          return;
+        }
+
+        emptyEl.hidden = true;
+        paginationBar.hidden = false;
+        const startIdx = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(startIdx, startIdx + PAGE_SIZE);
+
+        resultsCountEl.textContent = 'Showing ' + (startIdx + 1) + '–' + (startIdx + pageItems.length) + ' of ' + total + ' crops';
+        currentPageLabel.textContent = String(currentPage);
+        totalPagesLabel.textContent = String(totalPages);
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+
+        tbody.innerHTML = pageItems.map((c) => {
+          const badge = c.status === 'Active'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Active</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Inactive</span>';
+          const toggleLabel = c.status === 'Active' ? 'Deactivate' : 'Activate';
+
+          return '<tr class="hover:bg-light-surface-container-low/60">' +
+            '<td class="py-3 px-5"><div class="flex items-center gap-3"><img src="' + c.thumb + '" alt="' + c.name + '" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0" /><span class="font-title text-title-md text-light-on-surface">' + c.name + '</span></div></td>' +
+            '<td class="py-3 px-4 text-light-on-surface-variant">' + c.category + '</td>' +
+            '<td class="py-3 px-4 text-light-on-surface-variant">' + c.season + '</td>' +
+            '<td class="py-3 px-4">' + badge + '</td>' +
+            '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">' + c.created + '</td>' +
+            '<td class="py-3 px-5 text-right whitespace-nowrap">' +
+              '<div class="inline-flex items-center gap-2">' +
+                '<button type="button" data-edit="' + c.id + '" class="px-2.5 py-1 rounded border border-light-outline-variant hover:border-light-primary text-light-primary font-label text-label-sm cursor-pointer">Edit</button>' +
+                '<button type="button" data-toggle="' + c.id + '" class="px-2.5 py-1 rounded border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-sm cursor-pointer">' + toggleLabel + '</button>' +
+                '<button type="button" data-delete="' + c.id + '" aria-label="Delete ' + c.name + '" class="w-8 h-8 rounded border border-light-outline-variant hover:border-error text-error inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span></button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        tbody.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => openModal(Number(b.getAttribute('data-edit')))));
+        tbody.querySelectorAll('[data-toggle]').forEach((b) => b.addEventListener('click', () => openToggleConfirm(Number(b.getAttribute('data-toggle')))));
+        tbody.querySelectorAll('[data-delete]').forEach((b) => b.addEventListener('click', () => openDeleteConfirm(Number(b.getAttribute('data-delete')))));
+      }
+
+      // Add/Edit Modal
+      const modalBackdrop = document.getElementById('crop-modal-backdrop');
+      const modalTitle = document.getElementById('crop-modal-title');
+      const submitBtn = document.getElementById('submit-crop-btn');
+      const nameInput = document.getElementById('f-crop-name');
+      const catInput = document.getElementById('f-crop-category');
+      const seasonInput = document.getElementById('f-crop-season');
+
+      function openModal(id) {
+        editingId = id || null;
+        document.getElementById('err-crop-name').hidden = true;
+        document.getElementById('err-crop-cat').hidden = true;
+        document.getElementById('err-crop-season').hidden = true;
+        if (editingId) {
+          const c = CROPS.find((item) => item.id === editingId);
+          modalTitle.textContent = 'Edit Crop';
+          submitBtn.textContent = 'Save Changes';
+          nameInput.value = c.name;
+          catInput.value = c.category;
+          seasonInput.value = c.season;
+          document.getElementById('f-img-preview').src = c.thumb;
+        } else {
+          modalTitle.textContent = 'Add New Crop';
+          submitBtn.textContent = 'Create Crop';
+          nameInput.value = '';
+          catInput.value = '';
+          seasonInput.value = '';
+        }
+        modalBackdrop.hidden = false;
+      }
+
+      document.getElementById('open-add-crop').addEventListener('click', () => openModal(null));
+      document.getElementById('close-crop-modal').addEventListener('click', () => { modalBackdrop.hidden = true; });
+      document.getElementById('cancel-crop-modal').addEventListener('click', () => { modalBackdrop.hidden = true; });
+
+      document.getElementById('crop-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        if (!nameInput.value.trim()) { document.getElementById('err-crop-name').hidden = false; valid = false; } else { document.getElementById('err-crop-name').hidden = true; }
+        if (!catInput.value) { document.getElementById('err-crop-cat').hidden = false; valid = false; } else { document.getElementById('err-crop-cat').hidden = true; }
+        if (!seasonInput.value) { document.getElementById('err-crop-season').hidden = false; valid = false; } else { document.getElementById('err-crop-season').hidden = true; }
+        if (!valid) return;
+
+        if (editingId) {
+          const c = CROPS.find((item) => item.id === editingId);
+          c.name = nameInput.value.trim();
+          c.category = catInput.value;
+          c.season = seasonInput.value;
+          showToast('Crop updated successfully.');
+        } else {
+          CROPS.unshift({
+            id: Date.now(),
+            name: nameInput.value.trim(),
+            category: catInput.value,
+            season: seasonInput.value,
+            status: 'Active',
+            created: '19 Dec 2026',
+            thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBRqdDp0tENmCyYZfP8uwqOJGtaduYrCsGiz8Q6KuMU6eoA-cu4Yxl7rW4n30eIGXVbexe04cABm7s9lfG-Qj6Yd35iJI5oKhu3Tcj8SCyKEJCQmGwlcB1UW3uI2KY9W-dA6gDICEE96x3dgvCWNVCt1Si-8kFc-v-PUarAtl6sDM6kGpuFXCrblsFSsfPhnyGb0inaOCEc-ma1SrvIPciZfcW2XUw5_AuFPamGXVDf7jaugyErhlfmFVcnNea7',
+            batches: 0
+          });
+          showToast('Crop created successfully.');
+        }
+        modalBackdrop.hidden = true;
+        render();
+      });
+
+      // Confirm Modal (Activate/Deactivate/Delete)
+      const confirmBackdrop = document.getElementById('confirm-modal-backdrop');
+      const confirmTitle = document.getElementById('confirm-title');
+      const confirmBody = document.getElementById('confirm-body');
+      const confirmBlocked = document.getElementById('confirm-blocked-note');
+      const confirmAction = document.getElementById('confirm-action');
+      let pendingFn = null;
+
+      function openToggleConfirm(id) {
+        const c = CROPS.find((item) => item.id === id);
+        const deactivating = c.status === 'Active';
+        confirmTitle.textContent = deactivating ? 'Deactivate ' + c.name + '?' : 'Activate ' + c.name + '?';
+        confirmBody.textContent = deactivating
+          ? 'Inactive crops cannot be selected when operators create new harvest batches. Existing batches will not be deleted.'
+          : 'Activating this crop makes it available for farming operators when creating new harvest batches.';
+        confirmBlocked.hidden = true;
+        confirmAction.hidden = false;
+        confirmAction.textContent = deactivating ? 'Deactivate Crop' : 'Activate Crop';
+        pendingFn = () => {
+          c.status = deactivating ? 'Inactive' : 'Active';
+          showToast(c.name + (deactivating ? ' deactivated.' : ' activated.'));
+          render();
+        };
+        confirmBackdrop.hidden = false;
+      }
+
+      function openDeleteConfirm(id) {
+        const c = CROPS.find((item) => item.id === id);
+        confirmTitle.textContent = 'Delete ' + c.name + '?';
+        if (c.batches > 0) {
+          confirmBody.textContent = 'Cannot delete "' + c.name + '" because ' + c.batches + ' harvest batches reference it.';
+          confirmBlocked.hidden = false;
+          confirmAction.hidden = true;
+          pendingFn = null;
+        } else {
+          confirmBody.textContent = 'This crop is not referenced by any harvest batch and can be permanently removed.';
+          confirmBlocked.hidden = true;
+          confirmAction.hidden = false;
+          confirmAction.textContent = 'Delete Crop';
+          pendingFn = () => {
+            CROPS = CROPS.filter((item) => item.id !== id);
+            showToast(c.name + ' deleted.');
+            render();
+          };
+        }
+        confirmBackdrop.hidden = false;
+      }
+
+      document.getElementById('confirm-cancel').addEventListener('click', () => { confirmBackdrop.hidden = true; });
+      confirmAction.addEventListener('click', () => {
+        if (pendingFn) pendingFn();
+        confirmBackdrop.hidden = true;
+      });
+
+      function clearAll() {
+        searchEl.value = '';
+        catEl.value = 'all';
+        seasonEl.value = 'all';
+        statusEl.value = 'all';
+        sortEl.value = 'az';
+        currentPage = 1;
+        render();
+      }
+
+      [searchEl, catEl, seasonEl, statusEl, sortEl].forEach((el) => {
+        el.addEventListener('input', () => { currentPage = 1; render(); });
+        el.addEventListener('change', () => { currentPage = 1; render(); });
+      });
+      document.getElementById('clear-filters').addEventListener('click', clearAll);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearAll);
+      prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+      nextBtn.addEventListener('click', () => { currentPage++; render(); });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Harvest Batch (Mobile 390px) — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Operator Header -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-page-margin h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="m-add-toggle" type="button" aria-label="Open operator menu" class="w-10 h-10 rounded border border-light-outline-variant flex items-center justify-center shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[22px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-light-on-surface truncate">Add New Batch</h1>
+        </div>
+        <a href="../krishihaat-operator-dashboard-mobile/OperatorDashboardMobile.html#batches" class="px-3 py-2 rounded border border-light-outline-variant font-label text-label-md shrink-0">My Batches</a>
+      </div>
+
+      <nav id="m-add-drawer" hidden aria-label="Mobile Operator Navigation" class="border-t border-light-outline-variant bg-light-surface-container-lowest px-page-margin py-4 flex flex-col gap-1.5">
+        <a href="../krishihaat-operator-dashboard-mobile/OperatorDashboardMobile.html" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Overview</span></a>
+        <a href="#top" class="px-3 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">add_circle</span><span>Add New Batch</span></a>
+        <a href="../krishihaat-operator-dashboard-mobile/OperatorDashboardMobile.html#batches" class="px-3 py-2.5 rounded text-light-on-surface font-label text-label-lg flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>My Batches</span></a>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1 px-page-margin py-5 flex flex-col gap-5">
+      <p class="font-body text-body-sm text-light-on-surface-variant">Share your upcoming harvest with buyers across Bangladesh.</p>
+
+      <form class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="m-crop" class="font-label text-label-md">Crop <span class="text-error">*</span></label>
+          <select id="m-crop" class="w-full h-11 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+            <option>Himsagar Mango (Fruit)</option>
+            <option>Fresh Red Tomato (Vegetable)</option>
+            <option>Premium Green Chili (Spice)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-title" class="font-label text-label-md">Batch Title <span class="text-error">*</span></label>
+          <input id="m-title" type="text" placeholder="e.g. Premium Organic Mango Harvest" value="Rajshahi Premium Himsagar Mango" class="w-full h-11 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-desc" class="font-label text-label-md">Description <span class="text-error">*</span></label>
+          <textarea id="m-desc" rows="3" placeholder="Describe the crop, growing conditions and harvest details..." class="w-full p-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">Tree-ripened Himsagar mangoes grown with natural compost in Rajshahi orchards.</textarea>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md">Batch Image <span class="text-error">*</span></span>
+          <div class="rounded border border-dashed border-light-outline bg-light-surface-container-low p-3.5 flex flex-col gap-3">
+            <div class="flex items-center gap-3">
+              <img src="images/image_1.png" alt="Batch image" class="w-16 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+              <div class="min-w-0">
+                <p class="font-title text-title-md truncate">himsagar-mango.jpg</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">JPG, PNG, WebP</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="flex-1 h-9 rounded bg-light-primary text-light-on-primary font-label text-label-md">Browse Files</button>
+              <button type="button" class="px-3 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-error font-label text-label-md">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-district" class="font-label text-label-md">District <span class="text-error">*</span></label>
+          <input id="m-district" type="text" value="Rajshahi" placeholder="Select growing district" class="w-full h-11 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-date" class="font-label text-label-md">Harvest Date <span class="text-error">*</span></label>
+          <input id="m-date" type="date" min="2026-12-20" value="2027-06-15" class="w-full h-11 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm tabular-nums">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Future date only (YYYY-MM-DD).</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-qty" class="font-label text-label-md">Total Quantity (kg) <span class="text-error">*</span></label>
+          <input id="m-qty" type="number" value="800" class="w-full h-11 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm tabular-nums">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-price" class="font-label text-label-md">Price per Kg (BDT) <span class="text-error">*</span></label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-label text-label-md text-light-on-surface-variant">৳</span>
+            <input id="m-price" type="number" value="128" class="w-full h-11 pl-8 pr-11 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm tabular-nums">
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 font-label text-label-sm text-light-on-surface-variant">/kg</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="m-min" class="font-label text-label-md">Minimum Order (kg) <span class="text-error">*</span></label>
+          <input id="m-min" type="number" value="5" class="w-full h-11 px-3 rounded border border-light-outline-variant bg-light-surface font-body text-body-sm tabular-nums">
+          <span class="font-body text-body-sm text-light-on-surface-variant">Buyers cannot order below this quantity.</span>
+        </div>
+
+        <!-- Compact Summary Preview -->
+        <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Est. value at full quantity (Total × Price/kg)</span>
+          <p class="font-headline text-headline-sm text-light-primary tabular-nums">৳102,400</p>
+          <span class="font-body text-body-sm text-light-on-surface-variant">Estimate only, not guaranteed revenue.</span>
+        </div>
+
+        <button type="submit" class="w-full h-12 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create Harvest Batch</button>
+        <a href="../krishihaat-operator-dashboard-mobile/OperatorDashboardMobile.html#batches" class="w-full h-11 rounded border border-light-outline-variant font-label text-label-md flex items-center justify-center">Cancel</a>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('m-add-toggle');
+      const drawer = document.getElementById('m-add-drawer');
+      toggle.addEventListener('click', () => { drawer.hidden = !drawer.hidden; });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot &amp; Reset Password States — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased p-8">
+  <div class="max-w-[1120px] mx-auto flex flex-col gap-6">
+    <div class="flex flex-col gap-1 border-b border-light-outline-variant pb-4">
+      <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">INTERACTION STATES</span>
+      <h1 class="font-headline text-headline-lg text-light-on-surface">Forgot &amp; Reset Password States</h1>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- 1. Forgot Password: Inbox Confirmation -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">Forgot Password — Generic Confirmation</span>
+        <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">mark_email_read</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Check your inbox</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          If an account exists for <span class="font-label text-light-on-surface">rahim@example.com</span>, we’ve sent password reset instructions.
+        </p>
+        <div class="flex gap-2.5">
+          <span class="flex-1 h-10 rounded bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center">Back to Login</span>
+          <span class="flex-1 h-10 rounded border border-light-outline-variant text-light-on-surface font-label text-label-md flex items-center justify-center">Try another email</span>
+        </div>
+      </div>
+
+      <!-- 2. Forgot Password: Request Failure + Validation -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">Forgot Password — Validation &amp; Failure</span>
+        <div class="rounded border border-error/30 bg-error/10 text-error p-3 flex items-center justify-between gap-2 font-body text-body-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+            <span>Unable to send reset instructions right now.</span>
+          </div>
+          <span class="font-label text-label-sm uppercase underline">Retry</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-md text-light-on-surface">Email address</label>
+          <div class="h-11 px-3.5 rounded border border-error bg-light-surface-container-lowest flex items-center gap-2.5 text-light-on-surface font-body text-body-md">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">mail</span>
+            <span>invalid-email</span>
+          </div>
+          <p class="font-body text-body-sm text-error">Please enter a valid email address.</p>
+        </div>
+      </div>
+
+      <!-- 3. Reset Password: Success -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">Reset Password — Success</span>
+        <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Password reset successful</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Your password has been updated. You can now sign in with your new credentials.
+        </p>
+        <span class="w-full h-10 rounded bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center">Go to Login</span>
+      </div>
+
+      <!-- 4. Reset Password: Expired Link -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">Reset Password — Expired Token</span>
+        <div class="w-11 h-11 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">link_off</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">This reset link has expired</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          For your security, password reset links expire after 30 minutes. Request a new link to continue.
+        </p>
+        <div class="flex gap-2.5">
+          <span class="flex-1 h-10 rounded bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center">Request a New Link</span>
+          <span class="flex-1 h-10 rounded border border-light-outline-variant text-light-on-surface font-label text-label-md flex items-center justify-center">Back to Login</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

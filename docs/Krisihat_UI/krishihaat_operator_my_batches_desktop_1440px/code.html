@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Harvest Batches — Operator Dashboard — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Fixed Left Sidebar (Screens 10-11 Operator Shell, My Batches Active) -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-6 flex items-center border-b border-light-outline-variant">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <nav aria-label="Operator Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../krishihaat-add-batch-desktop/AddBatchDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_circle</span>
+          <span>Add New Batch</span>
+        </a>
+        <a href="#batches-top" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>My Batches</span>
+        </a>
+        <a href="#profile" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="px-4 py-5 border-t border-light-outline-variant flex flex-col gap-4">
+        <a href="../krishihaat-about-desktop/AboutDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">RI</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-light-on-surface truncate">Rafiqul Islam</p>
+            <p class="font-label text-label-sm text-light-primary flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+              <span>Verified Operator</span>
+            </p>
+          </div>
+        </div>
+        <a href="../krishihaat-login-desktop/LoginDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-error font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 1. Dashboard Header -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1160px] mx-auto px-6 sm:px-10 py-4 flex items-center justify-between gap-4">
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <a href="../krishihaat-operator-dashboard-desktop/OperatorDashboardDesktop.html" class="hover:text-light-primary">Dashboard</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface font-bold" aria-current="page">My Batches</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">My Harvest Batches</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Track your harvest availability and manage your published batches.</p>
+          </div>
+
+          <div class="shrink-0">
+            <a href="../krishihaat-add-batch-desktop/AddBatchDesktop.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              <span>Add New Batch</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main id="batches-top" class="flex-1 max-w-[1160px] w-full mx-auto px-6 sm:px-10 py-8 flex flex-col gap-6">
+
+        <!-- 2. Batch Summary (4 Compact Cards) -->
+        <section aria-label="Batch Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Batches</span>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">14</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">inventory_2</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Open Batches</span>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">5</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">eco</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Kg Sold</span>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">1,420 kg</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">shopping_bag</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Available Kg</span>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">980 kg</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">scale</span></span>
+          </article>
+        </section>
+
+        <!-- 3. Search and Filters Toolbar -->
+        <section aria-label="Filter Batches" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-[200px]">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="batch-search" type="search" placeholder="Search by batch title or crop name..." class="w-full h-10 pl-10 pr-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+          </div>
+
+          <select id="batch-status-filter" aria-label="Filter by batch status" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="all">All Statuses</option>
+            <option value="Open">Open</option>
+            <option value="Dispatched">Dispatched</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+
+          <select id="batch-crop-filter" aria-label="Filter by crop" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="all">All Crops</option>
+            <option value="Himsagar Mango">Himsagar Mango</option>
+            <option value="Fresh Red Tomato">Fresh Red Tomato</option>
+            <option value="Premium Green Chili">Premium Green Chili</option>
+            <option value="Dinajpur Lychee">Dinajpur Lychee</option>
+            <option value="Munshiganj Potato">Munshiganj Potato</option>
+            <option value="Sweet Pumpkin">Sweet Pumpkin</option>
+          </select>
+
+          <select id="batch-sort-filter" aria-label="Sort batches" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="harvest">Harvest Date</option>
+          </select>
+
+          <button id="batch-clear-filters" type="button" class="h-10 px-3.5 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-primary font-label text-label-md cursor-pointer">
+            Clear Filters
+          </button>
+        </section>
+
+        <!-- 4. My Batches Table (9 Records Per Page) -->
+        <section aria-label="My Harvest Batches Table" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm uppercase text-light-on-surface-variant">
+                  <th class="py-3.5 px-5">Batch</th>
+                  <th class="py-3.5 px-4">Crop</th>
+                  <th class="py-3.5 px-4">Harvest Date</th>
+                  <th class="py-3.5 px-4">Sold / Total</th>
+                  <th class="py-3.5 px-4">Available</th>
+                  <th class="py-3.5 px-4">Price</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="batches-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <!-- Row 1: Open, has confirmed orders (NO Delete) -->
+                <tr class="hover:bg-light-surface-container-low/50 batch-row" data-title="Rajshahi Premium Himsagar Mango" data-crop="Himsagar Mango" data-status="Open">
+                  <td class="py-3.5 px-5"><div class="flex items-center gap-3"><img src="images/image_1.png" alt="Himsagar Mango" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0"><div><p class="font-title text-title-md text-light-on-surface">Rajshahi Premium Himsagar Mango</p><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KH-B-2026-108</span></div></div></td>
+                  <td class="py-3.5 px-4"><span class="block text-light-on-surface">Himsagar Mango</span><span class="text-light-on-surface-variant">Fruit</span></td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant tabular-nums">15 Jun 2027</td>
+                  <td class="py-3.5 px-4 tabular-nums">480 / 800 kg</td>
+                  <td class="py-3.5 px-4 font-bold text-light-primary tabular-nums">320 kg</td>
+                  <td class="py-3.5 px-4 font-bold tabular-nums">৳128</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Open</span></td>
+                  <td class="py-3.5 px-5 text-right relative">
+                    <button type="button" class="open-action-menu px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md inline-flex items-center gap-1 cursor-pointer" data-idx="0">
+                      <span>Manage</span><span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Open, 0 sold (Delete allowed!) -->
+                <tr class="hover:bg-light-surface-container-low/50 batch-row" data-title="Winter Bogura Red Tomato" data-crop="Fresh Red Tomato" data-status="Open">
+                  <td class="py-3.5 px-5"><div class="flex items-center gap-3"><img src="images/image_2.png" alt="Fresh Red Tomato" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0"><div><p class="font-title text-title-md text-light-on-surface">Winter Bogura Red Tomato</p><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KH-B-2026-107</span></div></div></td>
+                  <td class="py-3.5 px-4"><span class="block text-light-on-surface">Fresh Red Tomato</span><span class="text-light-on-surface-variant">Vegetable</span></td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant tabular-nums">28 Jan 2027</td>
+                  <td class="py-3.5 px-4 tabular-nums">0 / 500 kg</td>
+                  <td class="py-3.5 px-4 font-bold text-light-primary tabular-nums">500 kg</td>
+                  <td class="py-3.5 px-4 font-bold tabular-nums">৳75</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Open</span></td>
+                  <td class="py-3.5 px-5 text-right relative">
+                    <button type="button" class="open-action-menu px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md inline-flex items-center gap-1 cursor-pointer" data-idx="1">
+                      <span>Manage</span><span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Dispatched (Only Mark Delivered & View Orders) -->
+                <tr class="hover:bg-light-surface-container-low/50 batch-row" data-title="Meghna Early Green Chili" data-crop="Premium Green Chili" data-status="Dispatched">
+                  <td class="py-3.5 px-5"><div class="flex items-center gap-3"><img src="images/image_3.png" alt="Premium Green Chili" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0"><div><p class="font-title text-title-md text-light-on-surface">Meghna Early Green Chili</p><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KH-B-2026-099</span></div></div></td>
+                  <td class="py-3.5 px-4"><span class="block text-light-on-surface">Premium Green Chili</span><span class="text-light-on-surface-variant">Spice</span></td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant tabular-nums">18 Dec 2026</td>
+                  <td class="py-3.5 px-4 tabular-nums">400 / 400 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums">0 kg</td>
+                  <td class="py-3.5 px-4 font-bold tabular-nums">৳126</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">Dispatched</span></td>
+                  <td class="py-3.5 px-5 text-right relative">
+                    <button type="button" class="open-action-menu px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md inline-flex items-center gap-1 cursor-pointer" data-idx="2">
+                      <span>Manage</span><span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Delivered (Only View Orders) -->
+                <tr class="hover:bg-light-surface-container-low/50 batch-row" data-title="Dinajpur Sweet Lychee Lot" data-crop="Dinajpur Lychee" data-status="Delivered">
+                  <td class="py-3.5 px-5"><div class="flex items-center gap-3"><img src="images/image_4.png" alt="Dinajpur Lychee" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0"><div><p class="font-title text-title-md text-light-on-surface">Dinajpur Sweet Lychee Lot</p><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KH-B-2026-085</span></div></div></td>
+                  <td class="py-3.5 px-4"><span class="block text-light-on-surface">Dinajpur Lychee</span><span class="text-light-on-surface-variant">Fruit</span></td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant tabular-nums">20 Nov 2026</td>
+                  <td class="py-3.5 px-4 tabular-nums">350 / 350 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums">0 kg</td>
+                  <td class="py-3.5 px-4 font-bold tabular-nums">৳236</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Delivered</span></td>
+                  <td class="py-3.5 px-5 text-right relative">
+                    <button type="button" class="open-action-menu px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md inline-flex items-center gap-1 cursor-pointer" data-idx="3">
+                      <span>Manage</span><span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 5: Open, has confirmed orders -->
+                <tr class="hover:bg-light-surface-container-low/50 batch-row" data-title="Munshiganj Diamond Potato" data-crop="Munshiganj Potato" data-status="Open">
+                  <td class="py-3.5 px-5"><div class="flex items-center gap-3"><img src="images/image_5.png" alt="Munshiganj Potato" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0"><div><p class="font-title text-title-md text-light-on-surface">Munshiganj Diamond Potato</p><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KH-B-2026-082</span></div></div></td>
+                  <td class="py-3.5 px-4"><span class="block text-light-on-surface">Munshiganj Potato</span><span class="text-light-on-surface-variant">Vegetable</span></td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant tabular-nums">10 Feb 2027</td>
+                  <td class="py-3.5 px-4 tabular-nums">190 / 350 kg</td>
+                  <td class="py-3.5 px-4 font-bold text-light-primary tabular-nums">160 kg</td>
+                  <td class="py-3.5 px-4 font-bold tabular-nums">৳62</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Open</span></td>
+                  <td class="py-3.5 px-5 text-right relative">
+                    <button type="button" class="open-action-menu px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md inline-flex items-center gap-1 cursor-pointer" data-idx="4">
+                      <span>Manage</span><span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 6: Cancelled -->
+                <tr class="hover:bg-light-surface-container-low/50 batch-row" data-title="Rangpur Sweet Pumpkin Lot" data-crop="Sweet Pumpkin" data-status="Cancelled">
+                  <td class="py-3.5 px-5"><div class="flex items-center gap-3"><img src="images/image_6.png" alt="Sweet Pumpkin" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0"><div><p class="font-title text-title-md text-light-on-surface">Rangpur Sweet Pumpkin Lot</p><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">KH-B-2026-072</span></div></div></td>
+                  <td class="py-3.5 px-4"><span class="block text-light-on-surface">Sweet Pumpkin</span><span class="text-light-on-surface-variant">Vegetable</span></td>
+                  <td class="py-3.5 px-4 text-light-on-surface-variant tabular-nums">02 Nov 2026</td>
+                  <td class="py-3.5 px-4 tabular-nums">0 / 250 kg</td>
+                  <td class="py-3.5 px-4 tabular-nums">0 kg</td>
+                  <td class="py-3.5 px-4 font-bold tabular-nums">৳90</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Cancelled</span></td>
+                  <td class="py-3.5 px-5 text-right relative">
+                    <button type="button" class="open-action-menu px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-light-primary font-label text-label-md inline-flex items-center gap-1 cursor-pointer" data-idx="5">
+                      <span>Manage</span><span class="material-symbols-outlined text-[16px]">expand_more</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Filter Result -->
+          <div id="batches-empty-filter" hidden class="px-6 py-12 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant">search_off</span>
+            <p class="font-headline text-headline-sm text-light-on-surface">No matching batches found</p>
+            <button id="batches-reset-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant text-light-primary font-label text-label-md cursor-pointer">Clear Filters</button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-5 py-3.5 border-t border-light-outline-variant flex items-center justify-between gap-4 font-body text-body-sm">
+            <span class="text-light-on-surface-variant tabular-nums">Showing 1–6 of 14 harvest batches (9 per page)</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" disabled class="px-3 h-8 rounded border border-light-outline-variant opacity-50 font-label text-label-sm">Previous</button>
+              <button type="button" class="w-8 h-8 rounded bg-light-primary text-light-on-primary font-label text-label-sm">1</button>
+              <button type="button" class="w-8 h-8 rounded border border-light-outline-variant font-label text-label-sm">2</button>
+              <button type="button" class="px-3 h-8 rounded border border-light-outline-variant font-label text-label-sm">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Contextual Action Menu Popover -->
+  <div id="action-popover" hidden class="fixed z-40 w-52 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-md py-1.5 flex flex-col font-label text-label-md">
+    <a id="act-view-orders" href="#batch-orders" class="px-4 py-2 text-left text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">shopping_bag</span><span>View Orders</span></a>
+    <button id="act-edit" type="button" class="px-4 py-2 text-left text-light-on-surface hover:bg-light-surface-container-low flex items-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">edit</span><span>Edit Batch</span></button>
+    <button id="act-dispatch" type="button" class="px-4 py-2 text-left text-light-primary hover:bg-light-surface-container-low flex items-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span>Mark Dispatched</span></button>
+    <button id="act-deliver" type="button" class="px-4 py-2 text-left text-light-primary hover:bg-light-surface-container-low flex items-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">check_circle</span><span>Mark Delivered</span></button>
+    <button id="act-cancel" type="button" class="px-4 py-2 text-left text-error hover:bg-light-surface-container-low flex items-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">cancel</span><span>Cancel Batch</span></button>
+    <button id="act-delete" type="button" class="px-4 py-2 text-left text-error hover:bg-light-surface-container-low flex items-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">delete</span><span>Delete Batch</span></button>
+  </div>
+
+  <!-- 6. Edit Batch Drawer -->
+  <div id="edit-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex justify-end">
+    <aside role="dialog" aria-modal="true" aria-labelledby="edit-drawer-title" class="w-full max-w-lg bg-light-surface-container-lowest border-l border-light-outline-variant min-h-[1024px] overflow-y-auto p-6 flex flex-col gap-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center justify-between pb-4 border-b border-light-outline-variant">
+        <div>
+          <span class="font-label text-label-sm uppercase text-light-primary">Edit Open Batch</span>
+          <h2 id="edit-drawer-title" class="font-headline text-headline-sm text-light-on-surface">Rajshahi Premium Himsagar Mango</h2>
+        </div>
+        <button id="close-edit-drawer" type="button" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      </div>
+
+      <!-- Read-only Sold & Available -->
+      <div class="grid grid-cols-2 gap-3 p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <div><span class="font-label text-label-sm text-light-on-surface-variant">Sold Quantity (Read-only)</span><p id="edit-sold-ro" class="font-headline text-headline-sm tabular-nums">480 kg</p></div>
+        <div><span class="font-label text-label-sm text-light-on-surface-variant">Current Available</span><p id="edit-avail-ro" class="font-headline text-headline-sm text-light-primary tabular-nums">320 kg</p></div>
+      </div>
+
+      <form id="edit-batch-form" class="flex flex-col gap-4 font-body text-body-sm">
+        <div><label class="font-label text-label-md block mb-1">Crop</label><input id="edit-crop" type="text" value="Himsagar Mango (Fruit)" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface"></div>
+        <div><label class="font-label text-label-md block mb-1">Title</label><input id="edit-title" type="text" value="Rajshahi Premium Himsagar Mango" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface"></div>
+        <div><label class="font-label text-label-md block mb-1">Description</label><textarea id="edit-desc" rows="2" class="w-full p-2.5 rounded border border-light-outline-variant bg-light-surface">Tree-ripened Himsagar mangoes grown in Rajshahi orchards.</textarea></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="font-label text-label-md block mb-1">District</label><input id="edit-district" type="text" value="Rajshahi" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface"></div>
+          <div><label class="font-label text-label-md block mb-1">Harvest Date</label><input id="edit-date" type="date" value="2027-06-15" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface tabular-nums"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-label text-label-md block mb-1">Total Quantity (kg)</label>
+            <input id="edit-total-kg" type="number" value="800" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface tabular-nums">
+            <p id="edit-qty-err" hidden class="text-error mt-1">Total quantity cannot be lower than sold quantity.</p>
+          </div>
+          <div><label class="font-label text-label-md block mb-1">Price per Kg (৳)</label><input id="edit-price" type="number" value="128" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface tabular-nums"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="font-label text-label-md block mb-1">Minimum Order (kg)</label><input id="edit-min" type="number" value="5" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface tabular-nums"></div>
+          <div><label class="font-label text-label-md block mb-1">Delivery Charge (৳)</label><input id="edit-delivery" type="number" value="60" class="w-full h-10 px-3 rounded border border-light-outline-variant bg-light-surface tabular-nums"></div>
+        </div>
+        <div class="pt-4 border-t border-light-outline-variant flex items-center justify-end gap-3">
+          <button id="cancel-edit-drawer" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Save Changes</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+
+  <!-- 7. Confirmation Modal -->
+  <div id="confirm-modal-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
+      <h2 id="confirm-title" class="font-headline text-headline-sm text-light-on-surface">Confirm Action</h2>
+      <p id="confirm-batch-name" class="font-title text-title-md text-light-primary"></p>
+      <p id="confirm-body" class="font-body text-body-sm text-light-on-surface-variant"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md cursor-pointer">Keep Batch</button>
+        <button id="confirm-proceed-btn" type="button" class="px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const batches = [
+        { id: 'KH-B-2026-108', title: 'Rajshahi Premium Himsagar Mango', status: 'Open', sold: 480, total: 800, avail: 320, price: 128 },
+        { id: 'KH-B-2026-107', title: 'Winter Bogura Red Tomato', status: 'Open', sold: 0, total: 500, avail: 500, price: 75 },
+        { id: 'KH-B-2026-099', title: 'Meghna Early Green Chili', status: 'Dispatched', sold: 400, total: 400, avail: 0, price: 126 },
+        { id: 'KH-B-2026-085', title: 'Dinajpur Sweet Lychee Lot', status: 'Delivered', sold: 350, total: 350, avail: 0, price: 236 },
+        { id: 'KH-B-2026-082', title: 'Munshiganj Diamond Potato', status: 'Open', sold: 190, total: 350, avail: 160, price: 62 },
+        { id: 'KH-B-2026-072', title: 'Rangpur Sweet Pumpkin Lot', status: 'Cancelled', sold: 0, total: 250, avail: 0, price: 90 }
+      ];
+
+      const popover = document.getElementById('action-popover');
+      let currentBatch = null;
+
+      document.querySelectorAll('.open-action-menu').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentBatch = batches[Number(btn.dataset.idx)];
+          const rect = btn.getBoundingClientRect();
+          popover.style.top = (rect.bottom + 6) + 'px';
+          popover.style.left = Math.max(16, rect.right - 208) + 'px';
+
+          // Status-gated actions
+          document.getElementById('act-edit').hidden = currentBatch.status !== 'Open';
+          document.getElementById('act-dispatch').hidden = currentBatch.status !== 'Open';
+          document.getElementById('act-cancel').hidden = currentBatch.status !== 'Open';
+          document.getElementById('act-deliver').hidden = currentBatch.status !== 'Dispatched';
+          document.getElementById('act-delete').hidden = currentBatch.sold > 0 || currentBatch.status !== 'Open';
+          popover.hidden = false;
+        });
+      });
+
+      document.addEventListener('click', () => { popover.hidden = true; });
+
+      // Edit Drawer
+      const editBackdrop = document.getElementById('edit-drawer-backdrop');
+      document.getElementById('act-edit').addEventListener('click', () => {
+        if (!currentBatch) return;
+        document.getElementById('edit-drawer-title').textContent = currentBatch.title;
+        document.getElementById('edit-title').value = currentBatch.title;
+        document.getElementById('edit-sold-ro').textContent = currentBatch.sold + ' kg';
+        document.getElementById('edit-avail-ro').textContent = currentBatch.avail + ' kg';
+        document.getElementById('edit-total-kg').value = currentBatch.total;
+        document.getElementById('edit-price').value = currentBatch.price;
+        document.getElementById('edit-qty-err').hidden = true;
+        editBackdrop.hidden = false;
+      });
+      document.getElementById('close-edit-drawer').addEventListener('click', () => { editBackdrop.hidden = true; });
+      document.getElementById('cancel-edit-drawer').addEventListener('click', () => { editBackdrop.hidden = true; });
+
+      document.getElementById('edit-batch-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newTotal = Number(document.getElementById('edit-total-kg').value);
+        if (currentBatch && newTotal < currentBatch.sold) {
+          document.getElementById('edit-qty-err').hidden = false;
+          return;
+        }
+        document.getElementById('edit-qty-err').hidden = true;
+        editBackdrop.hidden = true;
+      });
+
+      // Confirm Modals
+      const confBackdrop = document.getElementById('confirm-modal-backdrop');
+      const openConfirm = (title, body, cta, destructive) => {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-batch-name').textContent = currentBatch ? currentBatch.title : '';
+        document.getElementById('confirm-body').textContent = body;
+        const pBtn = document.getElementById('confirm-proceed-btn');
+        pBtn.textContent = cta;
+        pBtn.className = destructive
+          ? 'px-5 py-2 rounded bg-error text-light-on-primary font-label text-label-md cursor-pointer'
+          : 'px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer';
+        confBackdrop.hidden = false;
+      };
+
+      document.getElementById('act-dispatch').addEventListener('click', () => openConfirm('Mark Batch as Dispatched', 'Confirm that this harvest batch has been dispatched to buyers.', 'Mark Dispatched', false));
+      document.getElementById('act-deliver').addEventListener('click', () => openConfirm('Mark Batch as Delivered', 'Confirm that all orders in this batch have been delivered.', 'Mark Delivered', false));
+      document.getElementById('act-cancel').addEventListener('click', () => openConfirm('Cancel Harvest Batch', 'Cancelling this batch will stop further orders. Any paid orders will move to Refund Pending.', 'Cancel Batch', true));
+      document.getElementById('act-delete').addEventListener('click', () => openConfirm('Delete Harvest Batch', 'This action is permanent and cannot be undone. Only batches with no confirmed orders can be deleted.', 'Delete Permanently', true));
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => { confBackdrop.hidden = true; });
+      document.getElementById('confirm-proceed-btn').addEventListener('click', () => { confBackdrop.hidden = true; });
+
+      // Filtering
+      const searchEl = document.getElementById('batch-search');
+      const statusEl = document.getElementById('batch-status-filter');
+      const cropEl = document.getElementById('batch-crop-filter');
+      const rows = Array.from(document.querySelectorAll('.batch-row'));
+      const emptyEl = document.getElementById('batches-empty-filter');
+
+      function filterBatches() {
+        const q = searchEl.value.trim().toLowerCase();
+        const st = statusEl.value;
+        const cr = cropEl.value;
+        let vis = 0;
+        rows.forEach((r) => {
+          const ok = (!q || r.dataset.title.toLowerCase().includes(q) || r.dataset.crop.toLowerCase().includes(q))
+            && (st === 'all' || r.dataset.status === st)
+            && (cr === 'all' || r.dataset.crop === cr);
+          r.hidden = !ok;
+          if (ok) vis++;
+        });
+        emptyEl.hidden = vis > 0;
+      }
+
+      const resetFilters = () => { searchEl.value = ''; statusEl.value = 'all'; cropEl.value = 'all'; filterBatches(); };
+      searchEl.addEventListener('input', filterBatches);
+      statusEl.addEventListener('change', filterBatches);
+      cropEl.addEventListener('change', filterBatches);
+      document.getElementById('batch-clear-filters').addEventListener('click', resetFilters);
+      document.getElementById('batches-reset-btn').addEventListener('click', resetFilters);
+    })();
+  </script>
+
+
+</body></html>

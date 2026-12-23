@@ -1,0 +1,865 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harvest Batches — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. Sticky Navigation Bar (Exact SCREEN 01 Shell, Harvest Batches Active) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4 sm:gap-8">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-2.5 sm:gap-3 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary rounded-sm shrink-0">
+          <span class="w-10 h-10 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-md text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 h-full">
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="relative h-full inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span>Home</span>
+          </a>
+          <a href="#top" aria-current="page" class="relative h-full inline-flex items-center font-label text-label-lg text-light-primary">
+            <span>Harvest Batches</span>
+            <span class="absolute bottom-0 left-0 right-0 h-1 bg-light-primary rounded-t-sm" aria-hidden="true"></span>
+          </a>
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html#our-story" class="relative h-full inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span>About</span>
+          </a>
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html#how-it-works" class="relative h-full inline-flex items-center font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span>AI Assistant</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+          <a href="#login" class="px-3 sm:px-4 py-2.5 rounded font-label text-label-lg text-light-on-surface hover:text-light-primary hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span>Login</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Register</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- B. Compact Editorial Page Hero -->
+      <section class="border-b border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-10 lg:py-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-3">
+              <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">SEASONAL HARVEST MARKET</span>
+              <h1 class="font-display text-display-lg text-light-on-surface text-balance">Discover What&#39;s Growing.</h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+                Explore upcoming harvests from trusted farmer groups across Bangladesh and reserve fresh produce directly from the source.
+              </p>
+            </div>
+            <div class="lg:col-span-5">
+              <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container">
+                <img src="images/image_1.png" alt="Sunlit Bangladeshi vegetable and fruit farmland in morning light" class="w-full aspect-[16/9] object-cover block">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C. Search and Filter Toolbar -->
+      <section aria-label="Search and filter harvests" class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-10 pb-6">
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 lg:p-5 flex flex-col gap-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+            <!-- Search Input -->
+            <div class="lg:col-span-5 relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-input" type="search" placeholder="Search mango, tomato, farm or harvest..." aria-label="Search harvests" class="w-full pl-11 pr-4 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <!-- Category Select -->
+            <div class="lg:col-span-2">
+              <label for="category-select" class="sr-only">Category</label>
+              <select id="category-select" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary cursor-pointer">
+                <option value="all">All Categories</option>
+                <option value="Fruit">Fruit</option>
+                <option value="Vegetable">Vegetable</option>
+                <option value="Rice &amp; Grain">Rice &amp; Grain</option>
+                <option value="Fish">Fish</option>
+                <option value="Honey &amp; Dairy">Honey &amp; Dairy</option>
+                <option value="Spice">Spice</option>
+              </select>
+            </div>
+
+            <!-- Searchable 64-District Dropdown -->
+            <div class="lg:col-span-3 relative" id="district-dropdown-wrapper">
+              <button id="district-trigger" type="button" aria-expanded="false" aria-haspopup="listbox" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm flex items-center justify-between gap-2 hover:border-light-primary focus:border-light-primary cursor-pointer">
+                <span class="flex items-center gap-2 truncate">
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">location_on</span>
+                  <span id="district-label">All 64 Districts</span>
+                </span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+              </button>
+
+              <!-- Searchable District Popover -->
+              <div id="district-popover" hidden class="absolute left-0 right-0 mt-1.5 z-30 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-md p-2 flex flex-col gap-2">
+                <input id="district-search" type="text" placeholder="Type district name..." aria-label="Filter 64 districts" class="w-full px-3 py-1.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <ul id="district-list" role="listbox" class="max-h-56 overflow-y-auto flex flex-col gap-0.5 text-body-sm"></ul>
+              </div>
+            </div>
+
+            <!-- Sort Select -->
+            <div class="lg:col-span-2">
+              <label for="sort-select" class="sr-only">Sort harvests</label>
+              <select id="sort-select" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary cursor-pointer">
+                <option value="recommended">Sort: Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="date-asc">Harvest Date: Soonest</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Chips + Result Count + Clear Filters -->
+          <div class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2" id="active-chips">
+              <span class="font-body text-body-sm text-light-on-surface-variant">Active filters:</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                <span>Season: Summer 2026</span>
+              </span>
+              <button id="clear-filters-btn" type="button" class="px-2.5 py-1 rounded font-label text-label-sm text-light-primary hover:bg-light-surface-container-low cursor-pointer">
+                Clear Filters
+              </button>
+            </div>
+            <span id="result-count" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+              Showing 1–9 of 24 harvests
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- D. Batch Results Grid -->
+      <section class="max-w-[1280px] mx-auto px-4 sm:px-8 pt-4 pb-16">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Available Harvests</h2>
+
+          <!-- Visual State Switcher for Review (Live / Loading 9 / Empty) -->
+          <div class="inline-flex items-center p-1 rounded border border-light-outline-variant bg-light-surface-container-low" role="group" aria-label="Preview listing state">
+            <button type="button" data-list-state="live" class="px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer">Live (9)</button>
+            <button type="button" data-list-state="loading" class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Loading (9)</button>
+            <button type="button" data-list-state="empty" class="px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Empty</button>
+          </div>
+        </div>
+
+        <!-- Live 9-Card Grid -->
+        <div id="batches-grid-live" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <!-- 1. Himsagar Mango — Rajshahi (Available) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_2.png" alt="Himsagar Mango from Rajshahi" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Rajshahi</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Available</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Himsagar Mango</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Summer Orchard Batch #04</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Padma Char Farmers Collective</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">12 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">180 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="72% remaining">
+                <div class="h-full w-3/4 rounded-full bg-light-secondary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳145</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2. Fresh Red Tomato — Bogura (Available) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_3.png" alt="Fresh Red Tomato from Bogura" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Bogura</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Available</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Fresh Red Tomato</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Early Monsoon Batch #11</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Karotoa Agro Growers</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">18 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">320 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="80% remaining">
+                <div class="h-full w-4/5 rounded-full bg-light-secondary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳65</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 3. Premium Green Chili — Cumilla (Low Stock) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_4.png" alt="Premium Green Chili from Cumilla" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Cumilla</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary" aria-hidden="true"></span>
+                  <span>Low Stock · 18 kg</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Premium Green Chili</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Gomti Harvest Batch #07</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Gomti Valley Farmers</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">15 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-tertiary tabular-nums font-bold">18 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="15% remaining">
+                <div class="h-full w-1/6 rounded-full bg-light-tertiary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳110</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 4. Seasonal Lychee — Dinajpur (Sold Out) -->
+          <article class="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col">
+            <img src="images/image_5.png" alt="Seasonal Lychee from Dinajpur" class="w-full aspect-[4/3] object-cover block grayscale-[40%] opacity-75">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-on-surface-variant">Dinajpur</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-label text-label-sm">
+                  <span>Sold Out</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Seasonal Lychee</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Madhabpur Orchard Batch #02</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Madhabpur Orchard Group</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">10 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">0 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="0% remaining">
+                <div class="h-full w-0 rounded-full bg-light-outline"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-on-surface-variant tabular-nums">৳220</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" disabled class="px-4 py-2 rounded bg-light-surface-container-high text-light-on-surface font-label text-label-md opacity-75 cursor-not-allowed">
+                Sold Out
+              </button>
+            </footer>
+          </article>
+
+          <!-- 5. Fresh Potato — Munshiganj (Available) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_6.png" alt="Fresh Potato from Munshiganj" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Munshiganj</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Available</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Fresh Potato</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Bikrampur Store Batch #19</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Bikrampur Harvest Co-op</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">22 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">500 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="85% remaining">
+                <div class="h-full w-5/6 rounded-full bg-light-secondary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳48</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 6. Organic Pumpkin — Rangpur (Available) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_7.png" alt="Organic Pumpkin from Rangpur" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Rangpur</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Available</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Organic Pumpkin</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Teesta Riverbed Batch #08</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Teesta Basin Agro</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">25 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">240 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="65% remaining">
+                <div class="h-full w-2/3 rounded-full bg-light-secondary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳55</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 7. Local Sweet Pineapple — Tangail (Low Stock) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_8.png" alt="Local Sweet Pineapple from Tangail" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Tangail</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-tertiary" aria-hidden="true"></span>
+                  <span>Low Stock · 24 kg</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Local Sweet Pineapple</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Madhupur Honey Batch #03</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Madhupur Hill Growers</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">14 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-tertiary tabular-nums font-bold">24 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="18% remaining">
+                <div class="h-full w-1/5 rounded-full bg-light-tertiary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳85</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 8. Fresh Cauliflower — Jessore (Available) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_9.png" alt="Fresh Cauliflower from Jessore" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Jessore</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Available</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Fresh Cauliflower</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Chitra Valley Batch #14</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Chitra Agro Collective</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">20 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">160 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="60% remaining">
+                <div class="h-full w-3/5 rounded-full bg-light-secondary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳70</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+
+          <!-- 9. Seasonal Papaya — Chattogram (Available) -->
+          <article class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col transition-transform duration-state-change hover:-translate-y-0.5 hover:border-light-secondary">
+            <img src="images/image_10.png" alt="Seasonal Papaya from Chattogram" class="w-full aspect-[4/3] object-cover block">
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm uppercase text-light-secondary">Chattogram</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+                  <span>Available</span>
+                </span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface">Seasonal Papaya</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Hillside Orchard Batch #05</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">agriculture</span>
+                <span class="font-body text-body-sm">Sitakunda Farm Group</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 mt-auto border-t border-light-outline-variant">
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Expected Harvest</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">19 Jun 2026</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-sm text-light-on-surface-variant">Available</span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums">210 kg left</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface-container overflow-hidden" aria-label="75% remaining">
+                <div class="h-full w-3/4 rounded-full bg-light-secondary"></div>
+              </div>
+            </div>
+            <footer class="px-5 pb-5 pt-1 flex items-center justify-between gap-3">
+              <div class="flex items-baseline gap-1">
+                <span class="font-title text-title-lg text-light-primary tabular-nums">৳60</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span>
+              </div>
+              <button type="button" class="px-4 py-2 rounded border border-light-primary text-light-primary font-label text-label-md hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change cursor-pointer">
+                View Details
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Loading Skeleton (9 Placeholders) -->
+        <div id="batches-grid-loading" hidden class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch"></div>
+
+        <!-- G. Empty State -->
+        <div id="batches-grid-empty" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-12 text-center flex flex-col items-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </div>
+          <h3 class="font-headline text-headline-md text-light-on-surface">No harvests found</h3>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md">
+            Try adjusting your search or removing some filters.
+          </p>
+          <button type="button" data-list-state="live" class="mt-2 px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change cursor-pointer">
+            Clear All Filters
+          </button>
+        </div>
+
+        <!-- F. Server-Pagination Component -->
+        <nav id="pagination-bar" aria-label="Harvest batches pagination" class="mt-12 pt-8 border-t border-light-outline-variant flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            Showing <span class="font-bold text-light-on-surface">1–9</span> of <span class="font-bold text-light-on-surface">24</span> harvests (9 per page)
+          </p>
+          <div class="flex items-center gap-2">
+            <button type="button" disabled class="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md opacity-60 cursor-not-allowed">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              <span>Previous</span>
+            </button>
+            <button type="button" aria-current="page" class="w-10 h-10 rounded bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary tabular-nums cursor-pointer">2</button>
+            <button type="button" class="w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary tabular-nums cursor-pointer">3</button>
+            <button type="button" class="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:border-light-primary cursor-pointer">
+              <span>Next</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+        </nav>
+      </section>
+    </main>
+
+    <!-- H. Footer (Exact SCREEN 01 Footer) -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-light-outline-variant">
+          <div class="md:col-span-4 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+                  <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+                  <path d="M9.5 13v8"></path>
+                  <path d="M14.5 13v8"></path>
+                </svg>
+              </span>
+              <span class="font-headline text-headline-sm text-light-primary">KrishiHaat</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant max-w-xs">
+              Bangladesh&#39;s farm-to-home harvest pre-order marketplace connecting verified grower collectives with everyday households.
+            </p>
+          </div>
+          <div class="md:col-span-2 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface">Quick Links</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <li><a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="hover:text-light-primary transition-colors">Home</a></li>
+              <li><a href="#top" class="hover:text-light-primary transition-colors">Harvest Batches</a></li>
+              <li><a href="../krishihaat-homepage-desktop/HomepageDesktop.html#our-story" class="hover:text-light-primary transition-colors">About</a></li>
+              <li><a href="../krishihaat-homepage-desktop/HomepageDesktop.html#how-it-works" class="hover:text-light-primary transition-colors">AI Assistant</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface">Harvest Categories</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <li><a href="#top" class="hover:text-light-primary transition-colors">Seasonal Fruits</a></li>
+              <li><a href="#top" class="hover:text-light-primary transition-colors">Fresh Vegetables</a></li>
+              <li><a href="#top" class="hover:text-light-primary transition-colors">Spices &amp; Chilies</a></li>
+              <li><a href="#top" class="hover:text-light-primary transition-colors">Root Crops</a></li>
+            </ul>
+          </div>
+          <div class="md:col-span-3 flex flex-col gap-3">
+            <h3 class="font-title text-title-md text-light-on-surface">Contact</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-light-on-surface-variant">
+              <li>Email: contact-placeholder@krishihaat</li>
+              <li>Phone: +880 1XXX-XXXXXX</li>
+              <li>Address: Dhaka, Bangladesh (Placeholder)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p class="font-body text-body-sm text-light-on-surface-variant">© 2026 KrishiHaat. All rights reserved.</p>
+          <div class="flex items-center gap-4 text-light-on-surface-variant">
+            <a href="#facebook" aria-label="KrishiHaat on Facebook" class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center hover:border-light-primary hover:text-light-primary transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"></path></svg>
+            </a>
+            <a href="#instagram" aria-label="KrishiHaat on Instagram" class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center hover:border-light-primary hover:text-light-primary transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#x" aria-label="KrishiHaat on X" class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center hover:border-light-primary hover:text-light-primary transition-colors">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const DISTRICTS_64 = [
+        "All 64 Districts",
+        "Bagerhat", "Bandarban", "Barguna", "Barishal", "Bhola", "Bogura", "Brahmanbaria", "Chandpur",
+        "Chapainawabganj", "Chattogram", "Chuadanga", "Comilla", "Cox's Bazar", "Cumilla", "Dhaka", "Dinajpur",
+        "Faridpur", "Feni", "Gaibandha", "Gazipur", "Gopalganj", "Habiganj", "Jamalpur", "Jashore", "Jessore",
+        "Jhalokati", "Jhenaidah", "Joypurhat", "Khagrachhari", "Khulna", "Kishoreganj", "Kurigram", "Kushtia",
+        "Lakshmipur", "Lalmonirhat", "Madaripur", "Magura", "Manikganj", "Meherpur", "Moulvibazar", "Munshiganj",
+        "Mymensingh", "Naogaon", "Narail", "Narayanganj", "Narsingdi", "Natore", "Netrokona", "Nilphamari",
+        "Noakhali", "Pabna", "Panchagarh", "Patuakhali", "Pirojpur", "Rajbari", "Rajshahi", "Rangamati",
+        "Rangpur", "Satkhira", "Shariatpur", "Sherpur", "Sirajganj", "Sunamganj", "Sylhet", "Tangail", "Thakurgaon"
+      ].filter((v, i, a) => a.indexOf(v) === i).slice(0, 65);
+
+      const trigger = document.getElementById('district-trigger');
+      const popover = document.getElementById('district-popover');
+      const searchInput = document.getElementById('district-search');
+      const list = document.getElementById('district-list');
+      const label = document.getElementById('district-label');
+
+      function renderDistricts(filter) {
+        const q = (filter || '').toLowerCase();
+        const items = DISTRICTS_64.filter(d => d.toLowerCase().includes(q));
+        list.innerHTML = items.map(d =>
+          `<li><button type="button" data-district="${d}" class="w-full text-left px-3 py-1.5 rounded-sm hover:bg-light-secondary-container hover:text-light-on-secondary-container cursor-pointer">${d}</button></li>`
+        ).join('');
+      }
+      renderDistricts('');
+
+      trigger.addEventListener('click', () => {
+        const open = !popover.hidden;
+        popover.hidden = open;
+        trigger.setAttribute('aria-expanded', String(!open));
+        if (!open) searchInput.focus();
+      });
+
+      searchInput.addEventListener('input', () => renderDistricts(searchInput.value));
+
+      list.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-district]');
+        if (!btn) return;
+        label.textContent = btn.getAttribute('data-district');
+        popover.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+      });
+
+      // Build 9 skeleton cards
+      const loadingGrid = document.getElementById('batches-grid-loading');
+      const skeletonTpl = `
+        <div class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col" aria-busy="true">
+          <div class="aspect-[4/3] w-full bg-light-surface-container animate-pulse"></div>
+          <div class="p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <div class="h-3.5 w-20 rounded-sm bg-light-surface-container-high animate-pulse"></div>
+              <div class="h-5 w-24 rounded-full bg-light-surface-container animate-pulse"></div>
+            </div>
+            <div class="h-6 w-3/4 rounded-sm bg-light-surface-container-high animate-pulse"></div>
+            <div class="h-4 w-1/2 rounded-sm bg-light-surface-container animate-pulse"></div>
+            <div class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+              <div class="h-6 w-16 rounded-sm bg-light-surface-container-high animate-pulse"></div>
+              <div class="h-9 w-24 rounded bg-light-surface-container animate-pulse"></div>
+            </div>
+          </div>
+        </div>`;
+      loadingGrid.innerHTML = Array(9).fill(skeletonTpl).join('');
+
+      const liveGrid = document.getElementById('batches-grid-live');
+      const emptyGrid = document.getElementById('batches-grid-empty');
+      const pagination = document.getElementById('pagination-bar');
+      const stateBtns = document.querySelectorAll('[data-list-state]');
+
+      function setListState(state) {
+        liveGrid.hidden = state !== 'live';
+        loadingGrid.hidden = state !== 'loading';
+        emptyGrid.hidden = state !== 'empty';
+        pagination.hidden = state === 'empty';
+        stateBtns.forEach((b) => {
+          if (b.closest('[role="group"]')) {
+            const active = b.getAttribute('data-list-state') === state;
+            b.className = active
+              ? 'px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer'
+              : 'px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer';
+          }
+        });
+      }
+
+      stateBtns.forEach((b) => b.addEventListener('click', () => setListState(b.getAttribute('data-list-state'))));
+    })();
+  </script>
+
+
+</body></html>

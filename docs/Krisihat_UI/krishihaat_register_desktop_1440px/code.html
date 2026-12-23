@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[48%_52%]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Visual Panel (48%) -->
+    <aside class="relative hidden lg:flex flex-col justify-between min-h-[1024px] bg-light-primary overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <img src="images/image_1.png" alt="Bangladeshi farmer harvesting fresh green vegetables into a woven bamboo basket" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/85 via-light-on-surface/25 to-light-on-surface/40" aria-hidden="true"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 p-10">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-md text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <!-- Bottom Editorial Message -->
+      <div class="relative z-10 p-10 max-w-lg flex flex-col gap-3">
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container">
+          Discover harvests. Support farmers. Order with confidence.
+        </span>
+        <h2 class="font-display text-headline-lg text-light-on-primary text-balance">
+          A Fresh Start Begins Here.
+        </h2>
+        <p class="font-body text-body-lg text-light-primary-container text-pretty">
+          Join a growing community connecting local farms with homes.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Registration Panel (52%) -->
+    <main class="flex flex-col justify-center px-6 sm:px-12 py-10 bg-light-surface">
+      <div class="w-full max-w-md mx-auto flex flex-col gap-6">
+
+        <div>
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to KrishiHaat</span>
+          </a>
+        </div>
+
+        <!-- Header -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">
+            CREATE YOUR ACCOUNT
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Join KrishiHaat
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Create your account to explore fresh harvests and manage your orders.
+          </p>
+        </div>
+
+        <!-- Status / Confirmation Banner -->
+        <div id="reg-alert" hidden role="alert" class="rounded border p-3.5 flex items-start gap-2.5 font-body text-body-sm">
+          <span id="reg-alert-icon" class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+          <span id="reg-alert-text"></span>
+        </div>
+
+        <!-- Registration Form (Public Buyer Registration Only) -->
+        <form id="reg-form" novalidate class="flex flex-col gap-4">
+          <!-- Full Name -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-name" class="font-label text-label-md text-light-on-surface">Full Name</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person</span>
+              <input id="reg-name" name="fullName" type="text" autocomplete="name" placeholder="Enter your full name" required class="w-full h-11 pl-11 pr-4 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <p id="err-name" hidden class="font-body text-body-sm text-error"></p>
+          </div>
+
+          <!-- Email Address -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-email" class="font-label text-label-md text-light-on-surface">Email Address</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="reg-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required class="w-full h-11 pl-11 pr-4 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+            <p id="err-email" hidden class="font-body text-body-sm text-error"></p>
+          </div>
+
+          <!-- Password + Strength Indicator -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-pass" class="font-label text-label-md text-light-on-surface">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="reg-pass" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required class="w-full h-11 pl-11 pr-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-pass-1" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span id="icon-pass-1" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <!-- Subtle Password-Strength Indicator -->
+            <div class="flex items-center gap-2 pt-1">
+              <div class="flex-1 grid grid-cols-3 gap-1.5">
+                <div id="str-bar-1" class="h-1 rounded-full bg-light-surface-container"></div>
+                <div id="str-bar-2" class="h-1 rounded-full bg-light-surface-container"></div>
+                <div id="str-bar-3" class="h-1 rounded-full bg-light-surface-container"></div>
+              </div>
+              <span id="str-label" class="font-label text-label-sm text-light-on-surface-variant">Use 8+ characters</span>
+            </div>
+            <p id="err-pass" hidden class="font-body text-body-sm text-error"></p>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="flex flex-col gap-1.5">
+            <label for="reg-confirm" class="font-label text-label-md text-light-on-surface">Confirm Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock_reset</span>
+              <input id="reg-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required class="w-full h-11 pl-11 pr-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-pass-2" type="button" aria-label="Show confirm password" aria-pressed="false" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">
+                <span id="icon-pass-2" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="err-confirm" hidden class="font-body text-body-sm text-error"></p>
+          </div>
+
+          <!-- Terms Agreement -->
+          <div class="flex flex-col gap-1">
+            <label class="inline-flex items-start gap-2.5 cursor-pointer">
+              <input id="reg-terms" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant">
+                I agree to the
+                <a href="#terms" class="font-label text-label-md text-light-primary underline underline-offset-2 hover:text-light-secondary">Terms of Service</a>
+                and
+                <a href="#privacy" class="font-label text-label-md text-light-primary underline underline-offset-2 hover:text-light-secondary">Privacy Policy</a>.
+              </span>
+            </label>
+            <p id="err-terms" hidden class="font-body text-body-sm text-error"></p>
+          </div>
+
+          <!-- Primary CTA -->
+          <button id="reg-submit" type="submit" class="w-full h-12 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change flex items-center justify-center gap-2 cursor-pointer">
+            <svg id="reg-spinner" hidden class="animate-spin w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+            </svg>
+            <span id="reg-submit-text">Create Account</span>
+          </button>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+          <span class="font-label text-label-sm uppercase text-light-on-surface-variant">OR</span>
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Continue with Google (Shown when Google authentication is enabled) -->
+        <button type="button" class="w-full h-11 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change flex items-center justify-center gap-3 cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"></path>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"></path>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Footer Sign in Link -->
+        <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+          Already have an account?
+          <a href="../krishihaat-login-desktop/LoginDesktop.html" class="font-label text-label-md text-light-primary hover:text-light-secondary underline underline-offset-2 ml-1">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('reg-form');
+      const nameIn = document.getElementById('reg-name');
+      const emailIn = document.getElementById('reg-email');
+      const passIn = document.getElementById('reg-pass');
+      const confirmIn = document.getElementById('reg-confirm');
+      const termsIn = document.getElementById('reg-terms');
+
+      const errName = document.getElementById('err-name');
+      const errEmail = document.getElementById('err-email');
+      const errPass = document.getElementById('err-pass');
+      const errConfirm = document.getElementById('err-confirm');
+      const errTerms = document.getElementById('err-terms');
+
+      const alertBox = document.getElementById('reg-alert');
+      const alertIcon = document.getElementById('reg-alert-icon');
+      const alertText = document.getElementById('reg-alert-text');
+
+      const b1 = document.getElementById('str-bar-1');
+      const b2 = document.getElementById('str-bar-2');
+      const b3 = document.getElementById('str-bar-3');
+      const strLabel = document.getElementById('str-label');
+
+      function setupToggle(btnId, inputEl, iconId) {
+        const btn = document.getElementById(btnId);
+        const icon = document.getElementById(iconId);
+        btn.addEventListener('click', function () {
+          const hidden = inputEl.type === 'password';
+          inputEl.type = hidden ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', String(hidden));
+          icon.textContent = hidden ? 'visibility_off' : 'visibility';
+        });
+      }
+      setupToggle('toggle-pass-1', passIn, 'icon-pass-1');
+      setupToggle('toggle-pass-2', confirmIn, 'icon-pass-2');
+
+      passIn.addEventListener('input', function () {
+        const v = passIn.value;
+        let score = 0;
+        if (v.length >= 6) score++;
+        if (v.length >= 8 && /[A-Z]/.test(v) && /[0-9]/.test(v)) score++;
+        if (v.length >= 10 && /[^A-Za-z0-9]/.test(v)) score++;
+
+        b1.className = 'h-1 rounded-full bg-light-surface-container';
+        b2.className = 'h-1 rounded-full bg-light-surface-container';
+        b3.className = 'h-1 rounded-full bg-light-surface-container';
+
+        if (!v) {
+          strLabel.textContent = 'Use 8+ characters';
+          strLabel.className = 'font-label text-label-sm text-light-on-surface-variant';
+        } else if (score <= 1) {
+          b1.className = 'h-1 rounded-full bg-error';
+          strLabel.textContent = 'Weak';
+          strLabel.className = 'font-label text-label-sm text-error';
+        } else if (score === 2) {
+          b1.className = 'h-1 rounded-full bg-warning';
+          b2.className = 'h-1 rounded-full bg-warning';
+          strLabel.textContent = 'Medium';
+          strLabel.className = 'font-label text-label-sm text-light-tertiary';
+        } else {
+          b1.className = 'h-1 rounded-full bg-light-secondary';
+          b2.className = 'h-1 rounded-full bg-light-secondary';
+          b3.className = 'h-1 rounded-full bg-light-secondary';
+          strLabel.textContent = 'Strong';
+          strLabel.className = 'font-label text-label-sm text-light-primary';
+        }
+      });
+
+      const submitBtn = document.getElementById('reg-submit');
+      const spinner = document.getElementById('reg-spinner');
+      const submitText = document.getElementById('reg-submit-text');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        [errName, errEmail, errPass, errConfirm, errTerms, alertBox].forEach(el => { el.hidden = true; });
+        let ok = true;
+
+        if (!nameIn.value.trim()) { errName.textContent = 'Full name is required.'; errName.hidden = false; ok = false; }
+        const ev = emailIn.value.trim();
+        if (!ev) { errEmail.textContent = 'Email address is required.'; errEmail.hidden = false; ok = false; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev)) { errEmail.textContent = 'Please enter a valid email address.'; errEmail.hidden = false; ok = false; }
+        if (!passIn.value || passIn.value.length < 8) { errPass.textContent = 'Password must be at least 8 characters.'; errPass.hidden = false; ok = false; }
+        if (confirmIn.value !== passIn.value) { errConfirm.textContent = 'Passwords do not match.'; errConfirm.hidden = false; ok = false; }
+        if (!termsIn.checked) { errTerms.textContent = 'Please agree to the Terms of Service and Privacy Policy.'; errTerms.hidden = false; ok = false; }
+
+        if (!ok) return;
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-80');
+        spinner.hidden = false;
+        submitText.textContent = 'Creating Account...';
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-80');
+          spinner.hidden = true;
+          submitText.textContent = 'Create Account';
+          alertBox.className = 'rounded border border-light-secondary bg-light-secondary-container text-light-on-secondary-container p-3.5 flex items-start gap-2.5 font-body text-body-sm';
+          alertIcon.textContent = 'mark_email_unread';
+          alertText.textContent = 'Account created. Please check your email inbox for a verification link before signing in.';
+          alertBox.hidden = false;
+        }, 800);
+      });
+    })();
+  </script>
+
+
+</body></html>

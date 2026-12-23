@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Status (Mobile 390px) — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="px-page-margin h-16 flex items-center justify-between gap-3">
+        <a href="../krishihaat-homepage-mobile/HomepageMobile.html" class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary"><span class="material-symbols-outlined text-[18px]">eco</span></span>
+          <span class="font-headline text-headline-sm text-light-primary">KrishiHaat</span>
+        </a>
+        <a href="../krishihaat-buyer-dashboard-mobile/BuyerDashboardMobile.html" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">FY</a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin py-5 flex flex-col gap-4">
+      <!-- Result Hero -->
+      <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 text-center flex flex-col items-center gap-2.5">
+        <span class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[24px]">check_circle</span></span>
+        <h1 class="font-headline text-headline-sm">Payment Successful!</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Your harvest pre-order has been confirmed. Thank you for choosing KrishiHaat.</p>
+        <p class="w-full px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm break-all">pi_3QZ9x2LkdIwHu7ix0aBcDeFg</p>
+      </section>
+
+      <!-- Order Summary -->
+      <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md">Order Summary</h2>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Confirmed</span>
+        </div>
+        <div class="flex items-start gap-3">
+          <img src="images/image_1.png" alt="Himsagar Mango" class="w-14 h-14 rounded object-cover border border-light-outline-variant shrink-0">
+          <div class="min-w-0">
+            <p class="font-title text-title-md truncate">Rajshahi Himsagar Grade-A</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Padma Valley Growers · Rajshahi</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-light-outline-variant/60 font-body text-body-sm">
+          <span><strong>Order:</strong> ORD-2026-1042</span>
+          <span><strong>Qty:</strong> 50 kg</span>
+          <span><strong>Date:</strong> 19 Dec 2026</span>
+          <span><strong>Harvest:</strong> 28 Dec 2026</span>
+        </div>
+      </section>
+
+      <!-- Payment Summary -->
+      <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-2 font-body text-body-sm">
+        <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant">
+          <h2 class="font-title text-title-md">Payment Summary</h2>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Succeeded</span>
+        </div>
+        <p><strong>Order Total:</strong> ৳9,500 BDT</p>
+        <p><strong>Stripe Charged:</strong> 9,500 BDT (Card)</p>
+        <p><strong>Confirmed:</strong> 19 Dec 2026, 11:21</p>
+      </section>
+
+      <!-- Vertical Order Progress Timeline -->
+      <section class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+        <h2 class="font-title text-title-md">Order Progress</h2>
+        <ol class="flex flex-col gap-3 font-body text-body-sm">
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span><span><strong>Order Created</strong> · 19 Dec 2026</span></li>
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span><span><strong>Payment Confirmed</strong> · 19 Dec 2026</span></li>
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span><span><strong>Order Confirmed</strong> · Stock allocated</span></li>
+          <li class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">agriculture</span></span><span class="text-light-on-surface-variant"><strong>Upcoming Harvest</strong> · 28 Dec 2026</span></li>
+        </ol>
+      </section>
+
+      <!-- Full-Width Actions -->
+      <div class="flex flex-col gap-2.5">
+        <a href="../krishihaat-buyer-orders-mobile/BuyerOrdersMobile.html" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg text-center">View My Orders</a>
+        <a href="../krishihaat-batches-mobile/HarvestBatchesMobile.html" class="w-full py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-center">Explore More Harvests</a>
+      </div>
+
+      <p class="text-center font-body text-body-sm text-light-on-surface-variant pb-4">Need help with your order? Contact our support team.</p>
+    </main>
+  </div>
+
+
+</body></html>

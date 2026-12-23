@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions — Admin Dashboard — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Fixed Admin Sidebar (Screen 14-17 Shell, Transactions Active) -->
+    <aside class="hidden lg:flex flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-[1024px] sticky top-0 self-start" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-20 px-6 flex items-center border-b border-light-outline-variant">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <nav aria-label="Admin Dashboard Navigation" class="flex-1 px-4 py-6 flex flex-col gap-1.5">
+        <a href="../krishihaat-admin-dashboard-desktop/AdminDashboardDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="../krishihaat-admin-crops-desktop/AdminCropsDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+          <span>Manage Crops</span>
+        </a>
+        <a href="../krishihaat-admin-users-desktop/AdminUsersDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center justify-between transition-colors duration-state-change">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Manage Users</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm">5</span>
+        </a>
+        <a href="../krishihaat-admin-batches-desktop/AdminBatchesDesktop.html" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>All Batches</span>
+        </a>
+        <a href="#transactions-top" aria-current="page" class="relative px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg flex items-center gap-3">
+          <span class="absolute left-0 top-2 bottom-2 w-1 rounded-r bg-light-primary" aria-hidden="true"></span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Transactions</span>
+        </a>
+        <a href="#profile" class="px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg flex items-center gap-3 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>My Profile</span>
+        </a>
+      </nav>
+
+      <div class="px-4 py-5 border-t border-light-outline-variant flex flex-col gap-4">
+        <a href="../krishihaat-about-desktop/AboutDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          <span>Help &amp; Support</span>
+        </a>
+        <div class="px-3 py-2.5 rounded bg-light-surface-container-low border border-light-outline-variant flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-md flex items-center justify-center shrink-0">TI</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-light-on-surface truncate">Tariqul Islam</p>
+            <p class="font-label text-label-sm text-light-primary flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">admin_panel_settings</span>
+              <span>Admin</span>
+            </p>
+          </div>
+        </div>
+        <a href="../krishihaat-login-desktop/LoginDesktop.html" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-error font-label text-label-md flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 1. Page Header -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+        <div class="max-w-[1160px] mx-auto px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="min-w-0 flex flex-col gap-0.5">
+            <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 font-body text-body-sm text-light-on-surface-variant">
+              <a href="../krishihaat-admin-dashboard-desktop/AdminDashboardDesktop.html" class="hover:text-light-primary">Admin</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-light-on-surface font-bold" aria-current="page">Transactions</span>
+            </nav>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Transactions</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Monitor payments, transaction statuses and platform revenue.</p>
+          </div>
+          <span class="px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant inline-flex items-center gap-1.5 shrink-0">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">verified_user</span>
+            <span>Stripe Checkout · Webhook Verified</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="transactions-top" class="flex-1 max-w-[1160px] w-full mx-auto px-6 sm:px-10 py-8 flex flex-col gap-6">
+
+        <!-- 2. Financial Summary Cards -->
+        <section aria-label="Financial Summary Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Succeeded Revenue</span>
+              <span class="w-9 h-9 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[19px]">payments</span></span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-light-primary tabular-nums">BDT ৳1,842,500</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">USD $420.00 (separate currency)</p>
+            </div>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Successful Payments</span>
+              <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">128</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">check_circle</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Pending Payments</span>
+              <p class="font-headline text-headline-lg text-light-tertiary tabular-nums">9</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">schedule</span></span>
+          </article>
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex items-center justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant">Failed Payments</span>
+              <p class="font-headline text-headline-lg text-error tabular-nums">6</p>
+            </div>
+            <span class="w-10 h-10 rounded bg-error/10 text-error flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">error</span></span>
+          </article>
+        </section>
+
+        <!-- 3. Search and Filters Toolbar -->
+        <section aria-label="Filter Transactions" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="tx-ref-search" type="search" placeholder="Payment Intent, Session ID, or Order ID..." class="w-full h-10 pl-10 pr-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            </div>
+            <input id="tx-buyer-search" type="search" placeholder="Search buyer name..." aria-label="Search by buyer" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+            <input id="tx-operator-search" type="search" placeholder="Search operator name..." aria-label="Search by operator" class="h-10 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-light-outline-variant/60">
+            <div class="flex flex-wrap items-center gap-3 min-w-0">
+              <select id="tx-status-filter" aria-label="Filter by payment status" class="h-9 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <option value="all">Status: All</option>
+                <option value="Pending">Pending</option>
+                <option value="Succeeded">Succeeded</option>
+                <option value="Failed">Failed</option>
+                <option value="Cancelled">Cancelled</option>
+                <option value="Refund Pending">Refund Pending</option>
+                <option value="Refunded">Refunded</option>
+              </select>
+
+              <select id="tx-method-filter" aria-label="Filter by payment method" class="h-9 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <option value="all">Method: All</option>
+                <option value="Card">Card</option>
+                <option value="Unavailable">Unavailable</option>
+              </select>
+
+              <select id="tx-currency-filter" aria-label="Filter by currency" class="h-9 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <option value="all">Currency: All</option>
+                <option value="BDT">BDT</option>
+                <option value="USD">USD</option>
+              </select>
+
+              <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                <label for="tx-date-from" class="font-label text-label-sm text-light-on-surface-variant">Date:</label>
+                <input id="tx-date-from" type="date" aria-label="Date from" class="h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <span class="text-light-on-surface-variant text-body-sm">to</span>
+                <input id="tx-date-to" type="date" aria-label="Date to" class="h-9 px-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+              </div>
+
+              <select id="tx-sort-filter" aria-label="Sort transactions" class="h-9 px-3 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <option value="newest">Sort: Newest First</option>
+                <option value="oldest">Sort: Oldest First</option>
+              </select>
+            </div>
+
+            <button id="tx-clear-filters" type="button" class="h-9 px-3 rounded border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md cursor-pointer">
+              Clear Filters
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. Transactions Table -->
+        <section aria-label="Platform Transactions Table" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-4">
+            <p id="tx-results-summary" class="font-body text-body-sm text-light-on-surface-variant">Showing <strong class="text-light-on-surface">1–9</strong> of <strong class="text-light-on-surface">149</strong> transactions</p>
+            <button id="tx-toggle-skeleton" type="button" class="font-label text-label-sm text-light-primary hover:underline cursor-pointer">Preview Loading Skeleton</button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm uppercase text-light-on-surface-variant">
+                  <th class="py-3.5 px-4">Payment Reference</th>
+                  <th class="py-3.5 px-4">Buyer</th>
+                  <th class="py-3.5 px-4">Operator</th>
+                  <th class="py-3.5 px-4">Crop</th>
+                  <th class="py-3.5 px-4">Amount</th>
+                  <th class="py-3.5 px-4">Currency</th>
+                  <th class="py-3.5 px-4">Method</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4">Date</th>
+                  <th class="py-3.5 px-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="tx-tbody" class="divide-y divide-light-outline-variant font-body text-body-sm">
+                <!-- Populated by script with 9 records per page -->
+              </tbody>
+              <tbody id="tx-skeleton" hidden class="divide-y divide-light-outline-variant">
+                <tr>
+                  <td colspan="10" class="p-4">
+                    <div class="animate-pulse flex flex-col gap-3">
+                      <div class="h-10 rounded bg-light-surface-container"></div>
+                      <div class="h-10 rounded bg-light-surface-container"></div>
+                      <div class="h-10 rounded bg-light-surface-container"></div>
+                      <div class="h-10 rounded bg-light-surface-container"></div>
+                      <div class="h-10 rounded bg-light-surface-container"></div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Empty Filter State -->
+          <div id="tx-empty" hidden class="p-10 text-center flex flex-col items-center gap-3">
+            <span class="w-11 h-11 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">search_off</span></span>
+            <div>
+              <h2 class="font-title text-title-md text-light-on-surface">No transactions match your filters</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Try clearing your search or adjusting payment status, currency, method, or date filters.</p>
+            </div>
+            <button id="tx-empty-clear" type="button" class="px-4 py-2 rounded border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low cursor-pointer">Clear Filters</button>
+          </div>
+
+          <!-- Pagination -->
+          <div id="tx-pagination" class="px-5 py-3.5 border-t border-light-outline-variant flex items-center justify-between gap-4">
+            <p id="tx-page-indicator" class="font-body text-body-sm text-light-on-surface-variant">Page 1 of 2 (9 per page)</p>
+            <div class="flex items-center gap-2">
+              <button id="tx-prev" type="button" class="h-9 px-3 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low disabled:opacity-40 cursor-pointer">Previous</button>
+              <button id="tx-p1" type="button" class="h-9 w-9 rounded bg-light-primary text-light-on-primary font-label text-label-md cursor-pointer">1</button>
+              <button id="tx-p2" type="button" class="h-9 w-9 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low cursor-pointer">2</button>
+              <button id="tx-next" type="button" class="h-9 px-3 rounded border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low disabled:opacity-40 cursor-pointer">Next</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6 & 7. Revenue & Status Explanation + Stripe Context -->
+        <section aria-label="Revenue Reporting and Payment Status Guide" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-title text-title-md text-light-on-surface">Revenue Reporting &amp; Payment Status Guide</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Stripe Checkout · Webhook Authoritative</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 font-body text-body-sm">
+            <div class="flex items-start gap-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0">Succeeded</span><p class="text-light-on-surface-variant">Payment successfully confirmed by Stripe.</p></div>
+            <div class="flex items-start gap-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shrink-0">Pending</span><p class="text-light-on-surface-variant">Payment is awaiting confirmation.</p></div>
+            <div class="flex items-start gap-2.5"><span class="px-2.5 py-0.5 rounded-full bg-error/10 text-error font-label text-label-sm shrink-0">Failed</span><p class="text-light-on-surface-variant">Payment attempt failed.</p></div>
+            <div class="flex items-start gap-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm shrink-0">Cancelled</span><p class="text-light-on-surface-variant">Checkout was cancelled or expired.</p></div>
+            <div class="flex items-start gap-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm shrink-0">Refund Pending</span><p class="text-light-on-surface-variant">Refund is awaiting confirmation.</p></div>
+            <div class="flex items-start gap-2.5"><span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">Refunded</span><p class="text-light-on-surface-variant">Refund has been confirmed.</p></div>
+          </div>
+          <p class="pt-3 border-t border-light-outline-variant/60 font-body text-body-sm text-light-on-surface-variant">
+            Platform revenue totals include <strong>Succeeded</strong> payments only. Refunded payments are excluded from retained revenue and tracked separately. Payment statuses update solely via verified Stripe webhook processing.
+          </p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 5. Read-Only Transaction Details Side Drawer -->
+  <div id="tx-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-tx-title" class="fixed inset-0 z-50 bg-light-on-surface/40 flex justify-end">
+    <div class="w-full max-w-lg bg-light-surface-container-lowest h-full border-l border-light-outline-variant flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <p id="drawer-internal-id" class="font-mono text-label-sm text-light-on-surface-variant">PAY-2026-0891</p>
+          <h2 id="drawer-tx-title" class="font-headline text-headline-sm text-light-on-surface truncate">Transaction Details</h2>
+        </div>
+        <button id="close-tx-drawer" type="button" aria-label="Close transaction details" class="w-9 h-9 rounded border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
+        <!-- Payment Information -->
+        <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-title text-title-md text-light-on-surface">Payment Information</h3>
+            <span id="d-status" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Succeeded</span>
+          </div>
+          <dl class="grid grid-cols-1 gap-2 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Internal Payment ID</dt><dd id="d-pay-id" class="font-mono text-label-sm text-light-on-surface break-all">PAY-2026-0891</dd></div>
+            <div><dt class="text-light-on-surface-variant">Stripe Checkout Session ID</dt><dd id="d-session-id" class="font-mono text-label-sm text-light-on-surface break-all">cs_live_a1B2c3D4e5F6g7H8i9J0kLmN</dd></div>
+            <div><dt class="text-light-on-surface-variant">Stripe Payment Intent ID</dt><dd id="d-intent-id" class="font-mono text-label-sm text-light-on-surface break-all">pi_3QZ9x2LkdIwHu7ix0aBcDeFg</dd></div>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div><dt class="text-light-on-surface-variant">Created</dt><dd id="d-created" class="font-bold text-light-on-surface">19 Dec 2026, 11:20</dd></div>
+              <div><dt class="text-light-on-surface-variant">Confirmed</dt><dd id="d-confirmed" class="font-bold text-light-on-surface">19 Dec 2026, 11:21</dd></div>
+              <div><dt class="text-light-on-surface-variant">Method Type</dt><dd id="d-method" class="font-bold text-light-on-surface">Card</dd></div>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Buyer & Operator Information -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-light-on-surface">Buyer Information</h3>
+            <p id="d-buyer-name" class="font-bold text-body-sm text-light-on-surface">Farhana Yasmin</p>
+            <p id="d-buyer-email" class="font-body text-body-sm text-light-on-surface-variant break-all">farhana.y@gmail.com</p>
+          </section>
+          <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2">
+            <h3 class="font-title text-title-md text-light-on-surface">Operator Information</h3>
+            <p id="d-op-name" class="font-bold text-body-sm text-light-on-surface">Rafiqul Islam</p>
+            <p id="d-op-farm" class="font-body text-body-sm text-light-on-surface-variant">Padma Valley Growers</p>
+            <p id="d-op-email" class="font-body text-body-sm text-light-on-surface-variant break-all">contact@padmavalley.bd</p>
+          </section>
+        </div>
+
+        <!-- Order and Crop Information -->
+        <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
+          <h3 class="font-title text-title-md text-light-on-surface">Order &amp; Crop Information</h3>
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Related Order ID</dt><dd id="d-order-id" class="font-mono text-label-sm font-bold text-light-on-surface">ORD-2026-1042</dd></div>
+            <div><dt class="text-light-on-surface-variant">Crop</dt><dd id="d-crop" class="font-bold text-light-on-surface">Himsagar Mango</dd></div>
+            <div class="col-span-2"><dt class="text-light-on-surface-variant">Batch Title</dt><dd id="d-batch" class="font-bold text-light-on-surface">Rajshahi Himsagar Grade-A</dd></div>
+            <div><dt class="text-light-on-surface-variant">Quantity</dt><dd id="d-qty" class="font-bold tabular-nums">50 kg</dd></div>
+            <div><dt class="text-light-on-surface-variant">Price per kg</dt><dd id="d-unit-price" class="font-bold tabular-nums">৳185 / kg</dd></div>
+            <div><dt class="text-light-on-surface-variant">Delivery Charge</dt><dd id="d-delivery" class="font-bold tabular-nums">৳250</dd></div>
+            <div><dt class="text-light-on-surface-variant">Order Total (BDT)</dt><dd id="d-order-total" class="font-bold tabular-nums">৳9,500</dd></div>
+          </dl>
+        </section>
+
+        <!-- Financial Information -->
+        <section class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2.5">
+          <h3 class="font-title text-title-md text-light-on-surface">Financial Information</h3>
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Original Order (BDT)</dt><dd id="d-bdt-amount" class="font-bold text-light-on-surface tabular-nums">৳9,500</dd></div>
+            <div><dt class="text-light-on-surface-variant">Stripe Charged Amount</dt><dd id="d-charged" class="font-bold text-light-on-surface tabular-nums">9,500 BDT</dd></div>
+            <div><dt class="text-light-on-surface-variant">Stripe Currency</dt><dd id="d-currency" class="font-bold text-light-on-surface">BDT</dd></div>
+            <div id="d-refund-box" hidden class="col-span-2 pt-2 border-t border-light-outline-variant/60">
+              <dt class="text-light-on-surface-variant">Refund Amount &amp; Reference</dt>
+              <dd id="d-refund" class="font-bold text-light-on-surface tabular-nums">৳4,950 · re_3QZ8k1LkdIwHu7ix</dd>
+            </div>
+          </dl>
+          <p id="d-fx-note" hidden class="font-body text-body-sm text-light-on-surface-variant pt-1">BDT order accounting is tracked separately from the Stripe charged currency.</p>
+        </section>
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3 shrink-0">
+        <span class="font-body text-body-sm text-light-on-surface-variant">Read-only · Webhook authoritative</span>
+        <button id="drawer-tx-close-btn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md hover:bg-light-surface-container cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="74e8c3bb1a00f891===../../images/crop_himsagar_mango.jpg|||7c626abc05e5336e===../../images/crop_red_tomato.jpg|||be5ff95b988eded5===../../images/crop_dinajpur_lychee.jpg|||13e862c2c828251f===../../images/crop_munshiganj_potato.jpg|||ab8dacfef59be96c===../../images/crop_green_chili.jpg|||48548add2231c239===../../images/crop_tangail_pineapple.jpg|||6617bdd8a5c602d3===../../images/crop_chattogram_papaya.jpg|||c9c31b0c6f455134===../../images/crop_jessore_cauliflower.jpg|||e8af4166f090fd92===../../images/crop_rangpur_pumpkin.jpg|||74e8c3bb1a00f891===../../images/crop_himsagar_mango.jpg">
+    (function () {
+      const TXS = [
+        { payId: 'PAY-2026-0891', intent: 'pi_3QZ9x2LkdIwHu7ix0aBcDeFg', session: 'cs_live_a1B2c3D4e5F6g7H8i9J0kLmN', buyer: 'Farhana Yasmin', buyerEmail: 'farhana.y@gmail.com', op: 'Rafiqul Islam', farm: 'Padma Valley Growers', opEmail: 'contact@padmavalley.bd', crop: 'Himsagar Mango', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBRqdDp0tENmCyYZfP8uwqOJGtaduYrCsGiz8Q6KuMU6eoA-cu4Yxl7rW4n30eIGXVbexe04cABm7s9lfG-Qj6Yd35iJI5oKhu3Tcj8SCyKEJCQmGwlcB1UW3uI2KY9W-dA6gDICEE96x3dgvCWNVCt1Si-8kFc-v-PUarAtl6sDM6kGpuFXCrblsFSsfPhnyGb0inaOCEc-ma1SrvIPciZfcW2XUw5_AuFPamGXVDf7jaugyErhlfmFVcnNea7', batch: 'Rajshahi Himsagar Grade-A', orderId: 'ORD-2026-1042', qty: 50, unitPrice: 185, delivery: 250, orderBdt: 9500, charged: '9,500 BDT', amountNum: '9,500', currency: 'BDT', method: 'Card', status: 'Succeeded', date: '19 Dec 2026', dateIso: '2026-12-19', created: '19 Dec 2026, 11:20', confirmed: '19 Dec 2026, 11:21', refund: null },
+        { payId: 'PAY-2026-0890', intent: 'pi_3QZ9w0LkdIwHu7ix9xYzAbCd', session: 'cs_live_b2C3d4E5f6G7h8I9j0K1lMnO', buyer: 'Tanvir Ahmed', buyerEmail: 'tanvir.ahmed@dhakafresh.bd', op: 'Abdul Karim', farm: 'Karim Agro Farm', opEmail: 'karim.agro@krishihaat.bd', crop: 'Red Tomato', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAUwtyzI2yz9PwuUqZfrn8Sd2Vx91GygQbC7UXSoJZPvnLGRUHOpp5oIY1KqAnZd43oBVA63m9EvxKTqgjtnYFfl0cSZ6U36-nvsIKbtdMnKYNve4CUNa07irwvfipiPBeJUO-1Dc7PD9JVPIF-L-VeUILYLh4j8NVH-HawBv4gNRy9bhc3xdvXQ7fvlhJuGvIYlClOPfwj-2ZEhcCI_QEQwNH8loXQcH5xFy5h2X_yWYi7CPInNUJ-rg', orderId: 'ORD-2026-1041', qty: 100, unitPrice: 62, delivery: 180, orderBdt: 6380, charged: '6,380 BDT', amountNum: '6,380', currency: 'BDT', method: 'Card', status: 'Succeeded', date: '19 Dec 2026', dateIso: '2026-12-19', created: '19 Dec 2026, 10:05', confirmed: '19 Dec 2026, 10:06', refund: null },
+        { payId: 'PAY-2026-0889', intent: 'Unavailable', session: 'cs_live_c3D4e5F6g7H8i9J0k1L2mNoP', buyer: 'Nusrat Jahan', buyerEmail: 'nusrat.j@outlook.com', op: 'Sajjad Hossain', farm: 'Barind Fresh Harvest', opEmail: 'orders@barindfresh.bd', crop: 'Dinajpur Lychee', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDLfUTEhsoX992rPsWA3mCmC5rIPiVLMROUagt-YqUPi7vFJgffoEMWtXuZhPZIl80UiObVa0oZ38pM3zk6m4AHz50k_TxsQCS0oPpDzeKImM2ZxuJ3luRMVnmjoFUoa_rYwb6afKW6CdRq8fp2aCmCXgnjgyzItZS_xfrlo-rzIEp7h6TJPfYrBf-nOR3RGyuobL18iJOApcUWbbNW700rs31rj-lzt0gNnnoseWg-YVl7Zh_irL92kZsXBqik2g', orderId: 'ORD-2026-1040', qty: 20, unitPrice: 240, delivery: 300, orderBdt: 5100, charged: '5,100 BDT', amountNum: '5,100', currency: 'BDT', method: 'Unavailable', status: 'Pending', date: '19 Dec 2026', dateIso: '2026-12-19', created: '19 Dec 2026, 09:40', confirmed: 'Awaiting webhook', refund: null },
+        { payId: 'PAY-2026-0888', intent: 'pi_3QZ8t8LkdIwHu7ix4qRsTuVw', session: 'cs_live_d4E5f6G7h8I9j0K1l2M3nOpQ', buyer: 'Mahmudul Hasan', buyerEmail: 'mahmudul@bengalmart.bd', op: 'Mizanur Rahman', farm: 'Padma Valley Growers', opEmail: 'contact@padmavalley.bd', crop: 'Munshiganj Potato', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDd3FkURvCCM06ms2h8gPxohlC73Dua6bKUoWW6SvA6fltnn66yI-5x7ve0aRObtzdIXpFf8dhm1UyvmWjPVF9CKQDnR_iBmhzI76ad8-_k6b43TuRYDH_DrvPdxoovoW4YpBcwOj5a9V_0si6-1-x0H1NXsBG4wk7b7IjsCZyFQFw0g2iGct9h7reYPIgRGHe1ZlrJDVEEhNX3M-yjKJLrVNK2Dar8_UlaMXXhjTe8ELvC1M5UfdOBqwZ-u9ELiXvG', orderId: 'ORD-2026-1039', qty: 200, unitPrice: 38, delivery: 350, orderBdt: 7950, charged: '$72.50 USD', amountNum: '72.50', currency: 'USD', method: 'Card', status: 'Succeeded', date: '18 Dec 2026', dateIso: '2026-12-18', created: '18 Dec 2026, 17:15', confirmed: '18 Dec 2026, 17:16', refund: null },
+        { payId: 'PAY-2026-0887', intent: 'pi_3QZ8q1LkdIwHu7ix8mNoPqRs', session: 'cs_live_e5F6g7H8i9J0k1L2m3N4oPqR', buyer: 'Sadia Afrin', buyerEmail: 'sadia.afrin@gmail.com', op: 'Nasir Uddin', farm: 'Sundarban Orchard Co.', opEmail: 'hello@sundarbanorchard.bd', crop: 'Green Chili', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAzZVRs6Upb7Vu_Q3FQVk57Pt0mToSDN6SOJOZnjsXC5PXadkjypoutsO58Y14jQAzk_orIOgiJ-F7S2KUJnWNsbxGzixGZFgoBkvexeiXiGolrY5eH4T9N8JITBzpbN2Et7nfcEwjEtoBWYulTy4jiz9rDLzYKa7WidphXCwdAFyuxUv4VF2oOPcM_vTnB-o_ow8O2krtpuU7bHDxZvKF-0ZY-WTp9eqWJiBpcuIs78WEI4gM4K0uQE8TZ', orderId: 'ORD-2026-1038', qty: 40, unitPrice: 115, delivery: 150, orderBdt: 4750, charged: '4,750 BDT', amountNum: '4,750', currency: 'BDT', method: 'Card', status: 'Failed', date: '18 Dec 2026', dateIso: '2026-12-18', created: '18 Dec 2026, 15:02', confirmed: 'Not confirmed', refund: null },
+        { payId: 'PAY-2026-0886', intent: 'Unavailable', session: 'cs_live_f6G7h8I9j0K1l2M3n4O5pQrS', buyer: 'Imran Hossain', buyerEmail: 'imran.h@yahoo.com', op: 'Kamrul Hasan', farm: 'Sylhet Hill Growers', opEmail: 'kamrul@sylhethill.bd', crop: 'Tangail Pineapple', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBfl7vNY5LTKIR08aghaVjh24ppS7tzD4dbHCwZcRNfU75kLhFSxcjLO003He5oNCdOSGmpMJdidHH3Mg91xXnWH9L-ygMd35AfuNZwSpSjNRbyah2pJFBivecJis0UCpizUysHFhAbCZ3lh9sGdflc3nIV9YLJpCFm9pg6-7kxZHDOfHQ1OcpE-Zg7phfhW9IoiXq7m3H3bcpy4qeP5KrOb7t3Lm01ija28umHhQLNp0Ya1epS2AmGyt5P9SM9uA7S', orderId: 'ORD-2026-1037', qty: 30, unitPrice: 95, delivery: 220, orderBdt: 3070, charged: '3,070 BDT', amountNum: '3,070', currency: 'BDT', method: 'Unavailable', status: 'Cancelled', date: '18 Dec 2026', dateIso: '2026-12-18', created: '18 Dec 2026, 13:30', confirmed: 'Expired', refund: null },
+        { payId: 'PAY-2026-0885', intent: 'pi_3QZ8k1LkdIwHu7ix2wXyZaBc', session: 'cs_live_g7H8i9J0k1L2m3N4o5P6qRsT', buyer: 'Farhana Yasmin', buyerEmail: 'farhana.y@gmail.com', op: 'Kamrul Hasan', farm: 'Sylhet Hill Growers', opEmail: 'kamrul@sylhethill.bd', crop: 'Chattogram Papaya', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD4W8cI3os-YP2NLRYHBBtxYDvfd1oW9-Z_dFmyRBnbHDEVAC4K6cpB2tcdXB9SfrA1oZLsqf-I89RSaFeLr1_TEZwcEfUenSFVW3qz18glO8S21BB0-lkibRVwpqilbXFX1R4HuTCXx-VHpXXzFjfOul-S5bB0XEXeujlQcaRrufYN8zHvUn2yzDDC2iRGI3V6argDoXQPnt1efkAsFB2PNtVWpPVxPfa3fHXihGwx8KMK2dPQPpr_BMxAfA7ubDkx', orderId: 'ORD-2026-1036', qty: 60, unitPrice: 78, delivery: 200, orderBdt: 4880, charged: '4,880 BDT', amountNum: '4,880', currency: 'BDT', method: 'Card', status: 'Refunded', date: '17 Dec 2026', dateIso: '2026-12-17', created: '17 Dec 2026, 16:45', confirmed: '17 Dec 2026, 16:46', refund: '৳4,880 · re_3QZ8k1LkdIwHu7ix' },
+        { payId: 'PAY-2026-0884', intent: 'pi_3QZ7j9LkdIwHu7ix5dEfGhIj', session: 'cs_live_h8I9j0K1l2M3n4O5p6Q7rStU', buyer: 'Tanvir Ahmed', buyerEmail: 'tanvir.ahmed@dhakafresh.bd', op: 'Nasir Uddin', farm: 'Sundarban Orchard Co.', opEmail: 'hello@sundarbanorchard.bd', crop: 'Jessore Cauliflower', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDjQmJKJC7Ro7KLY65IjZm_ClPLUU3xibCS_irvEPDMmEUlJNnczW5py5JdjmctKSuFe7azInaZNyBPkdNE-1rFvKQzaR5tkSf7hMnHNfSJmAqytFhpq6hlH4iF8PYUgLg-6PLN4DI4kNczJlSbiETh_8-KcmeJrzDAkyb2w7SQ0FRMPm6j8J3VG-Dn8qHQf8rVDfCpr9yLXJ0nt_oSN6C4662UBMu594tINzu29ZDQJyLGG_-q07jzxegl8K0RM0wh0kw', orderId: 'ORD-2026-1035', qty: 80, unitPrice: 54, delivery: 200, orderBdt: 4520, charged: '4,520 BDT', amountNum: '4,520', currency: 'BDT', method: 'Card', status: 'Refund Pending', date: '17 Dec 2026', dateIso: '2026-12-17', created: '17 Dec 2026, 12:10', confirmed: '17 Dec 2026, 12:11', refund: '৳4,520 · Pending confirmation' },
+        { payId: 'PAY-2026-0883', intent: 'pi_3QZ6h4LkdIwHu7ix1kLmNoPq', session: 'cs_live_i9J0k1L2m3N4o5P6q7R8sTuV', buyer: 'Mahmudul Hasan', buyerEmail: 'mahmudul@bengalmart.bd', op: 'Sajjad Hossain', farm: 'Barind Fresh Harvest', opEmail: 'orders@barindfresh.bd', crop: 'Rangpur Pumpkin', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBp_c482PxS9KrxIC-KlxRa0mQWTX11WovPl1WjQBK9AJ2uTsRBTmwgroBfL0kTRDE5JnAFlzlVcvpMsF64BqQAgQrVnd7nen3FDDLjFQjqr7Y4gLqPkhhtWwfa4QJ5wWo2nKjkPVFVRP5MWe1jr3BpH8vHK9Q5jM4oNgUkVuSXpNsKkVTwOfP37uREgvqzoZGub2hDmcYFeqzZIuQP3f7Ylr70NvGec5XegVLxQtjFw9rPDMPFmVeJ0szE5Kp1HQ', orderId: 'ORD-2026-1034', qty: 150, unitPrice: 42, delivery: 240, orderBdt: 6540, charged: '6,540 BDT', amountNum: '6,540', currency: 'BDT', method: 'Card', status: 'Succeeded', date: '16 Dec 2026', dateIso: '2026-12-16', created: '16 Dec 2026, 14:22', confirmed: '16 Dec 2026, 14:23', refund: null },
+        { payId: 'PAY-2026-0882', intent: 'pi_3QZ5g2LkdIwHu7ix7rStUvWx', session: 'cs_live_j0K1l2M3n4O5p6Q7r8S9tUvW', buyer: 'Sadia Afrin', buyerEmail: 'sadia.afrin@gmail.com', op: 'Rafiqul Islam', farm: 'Padma Valley Growers', opEmail: 'contact@padmavalley.bd', crop: 'Himsagar Mango', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBRqdDp0tENmCyYZfP8uwqOJGtaduYrCsGiz8Q6KuMU6eoA-cu4Yxl7rW4n30eIGXVbexe04cABm7s9lfG-Qj6Yd35iJI5oKhu3Tcj8SCyKEJCQmGwlcB1UW3uI2KY9W-dA6gDICEE96x3dgvCWNVCt1Si-8kFc-v-PUarAtl6sDM6kGpuFXCrblsFSsfPhnyGb0inaOCEc-ma1SrvIPciZfcW2XUw5_AuFPamGXVDf7jaugyErhlfmFVcnNea7', orderId: 'ORD-2026-1033', qty: 40, unitPrice: 195, delivery: 250, orderBdt: 8050, charged: '8,050 BDT', amountNum: '8,050', currency: 'BDT', method: 'Card', status: 'Succeeded', date: '15 Dec 2026', dateIso: '2026-12-15', created: '15 Dec 2026, 11:05', confirmed: '15 Dec 2026, 11:06', refund: null }
+      ];
+
+      let currentPage = 1;
+      const pageSize = 9;
+
+      const tbody = document.getElementById('tx-tbody');
+      const skeleton = document.getElementById('tx-skeleton');
+      const emptyBox = document.getElementById('tx-empty');
+      const summaryEl = document.getElementById('tx-results-summary');
+      const pageIndicator = document.getElementById('tx-page-indicator');
+      const paginationBar = document.getElementById('tx-pagination');
+
+      const refSearch = document.getElementById('tx-ref-search');
+      const buyerSearch = document.getElementById('tx-buyer-search');
+      const opSearch = document.getElementById('tx-operator-search');
+      const statusFilter = document.getElementById('tx-status-filter');
+      const methodFilter = document.getElementById('tx-method-filter');
+      const currencyFilter = document.getElementById('tx-currency-filter');
+      const dateFrom = document.getElementById('tx-date-from');
+      const dateTo = document.getElementById('tx-date-to');
+      const sortFilter = document.getElementById('tx-sort-filter');
+
+      function badgeClass(status) {
+        if (status === 'Succeeded') return 'bg-light-primary-container text-light-on-primary-container';
+        if (status === 'Pending' || status === 'Refund Pending') return 'bg-light-tertiary-container text-light-on-tertiary-container';
+        if (status === 'Failed') return 'bg-error/10 text-error';
+        if (status === 'Refunded') return 'bg-light-secondary-container text-light-on-secondary-container';
+        return 'bg-light-surface-container text-light-on-surface-variant';
+      }
+
+      function shortRef(t) {
+        const ref = t.intent !== 'Unavailable' ? t.intent : t.session;
+        return ref.length > 18 ? ref.slice(0, 14) + '…' : ref;
+      }
+
+      function getFiltered() {
+        const qRef = refSearch.value.trim().toLowerCase();
+        const qBuyer = buyerSearch.value.trim().toLowerCase();
+        const qOp = opSearch.value.trim().toLowerCase();
+        const st = statusFilter.value;
+        const mth = methodFilter.value;
+        const cur = currencyFilter.value;
+        const df = dateFrom.value;
+        const dt = dateTo.value;
+
+        let list = TXS.filter((t) => {
+          if (qRef && !t.intent.toLowerCase().includes(qRef) && !t.session.toLowerCase().includes(qRef) && !t.orderId.toLowerCase().includes(qRef)) return false;
+          if (qBuyer && !t.buyer.toLowerCase().includes(qBuyer)) return false;
+          if (qOp && !t.op.toLowerCase().includes(qOp) && !t.farm.toLowerCase().includes(qOp)) return false;
+          if (st !== 'all' && t.status !== st) return false;
+          if (mth !== 'all' && t.method !== mth) return false;
+          if (cur !== 'all' && t.currency !== cur) return false;
+          if (df && t.dateIso < df) return false;
+          if (dt && t.dateIso > dt) return false;
+          return true;
+        });
+
+        if (sortFilter.value === 'oldest') list = [...list].reverse();
+        return list;
+      }
+
+      function render() {
+        const list = getFiltered();
+        const total = list.length;
+        const totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const start = (currentPage - 1) * pageSize;
+        const pageItems = list.slice(start, start + pageSize);
+
+        tbody.innerHTML = '';
+        if (total === 0) {
+          emptyBox.hidden = false;
+          paginationBar.hidden = true;
+          summaryEl.innerHTML = 'Showing <strong class="text-light-on-surface">0</strong> of <strong class="text-light-on-surface">0</strong> transactions';
+          return;
+        }
+
+        emptyBox.hidden = true;
+        paginationBar.hidden = false;
+        summaryEl.innerHTML = `Showing <strong class="text-light-on-surface">${start + 1}–${start + pageItems.length}</strong> of <strong class="text-light-on-surface">${total}</strong> transactions`;
+        pageIndicator.textContent = `Page ${currentPage} of ${totalPages} (9 per page)`;
+
+        document.getElementById('tx-prev').disabled = currentPage === 1;
+        document.getElementById('tx-next').disabled = currentPage === totalPages;
+
+        pageItems.forEach((t) => {
+          const fullRef = t.intent !== 'Unavailable' ? t.intent : t.session;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-light-surface-container-low/60 transition-colors';
+          tr.innerHTML = `
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <span title="${fullRef}" class="font-mono text-label-sm text-light-on-surface block">${shortRef(t)}</span>
+              <span class="font-mono text-label-sm text-light-on-surface-variant">${t.orderId}</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-bold text-light-on-surface">${t.buyer}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${t.op}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-2.5">
+                <img src="${t.img}" alt="${t.crop}" class="w-8 h-8 rounded object-cover border border-light-outline-variant shrink-0" />
+                <span>${t.crop}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-bold tabular-nums">${t.amountNum}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap font-mono text-label-sm">${t.currency}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap text-light-on-surface-variant">${t.method}</td>
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeClass(t.status)}">${t.status}</span></td>
+            <td class="py-3.5 px-4 whitespace-nowrap tabular-nums text-light-on-surface-variant">${t.date}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap"><button type="button" data-id="${t.payId}" class="view-tx-btn font-label text-label-md text-light-primary hover:underline cursor-pointer">View Details</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        document.querySelectorAll('.view-tx-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openDrawer(btn.dataset.id));
+        });
+      }
+
+      const drawer = document.getElementById('tx-drawer');
+      function openDrawer(payId) {
+        const t = TXS.find((x) => x.payId === payId);
+        if (!t) return;
+
+        document.getElementById('drawer-internal-id').textContent = t.payId;
+        const stEl = document.getElementById('d-status');
+        stEl.textContent = t.status;
+        stEl.className = `px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeClass(t.status)}`;
+
+        document.getElementById('d-pay-id').textContent = t.payId;
+        document.getElementById('d-session-id').textContent = t.session;
+        document.getElementById('d-intent-id').textContent = t.intent;
+        document.getElementById('d-created').textContent = t.created;
+        document.getElementById('d-confirmed').textContent = t.confirmed;
+        document.getElementById('d-method').textContent = t.method;
+
+        document.getElementById('d-buyer-name').textContent = t.buyer;
+        document.getElementById('d-buyer-email').textContent = t.buyerEmail;
+        document.getElementById('d-op-name').textContent = t.op;
+        document.getElementById('d-op-farm').textContent = t.farm;
+        document.getElementById('d-op-email').textContent = t.opEmail;
+
+        document.getElementById('d-order-id').textContent = t.orderId;
+        document.getElementById('d-crop').textContent = t.crop;
+        document.getElementById('d-batch').textContent = t.batch;
+        document.getElementById('d-qty').textContent = `${t.qty} kg`;
+        document.getElementById('d-unit-price').textContent = `৳${t.unitPrice} / kg`;
+        document.getElementById('d-delivery').textContent = `৳${t.delivery}`;
+        document.getElementById('d-order-total').textContent = `৳${t.orderBdt.toLocaleString()}`;
+
+        document.getElementById('d-bdt-amount').textContent = `৳${t.orderBdt.toLocaleString()}`;
+        document.getElementById('d-charged').textContent = t.charged;
+        document.getElementById('d-currency').textContent = t.currency;
+
+        const refundBox = document.getElementById('d-refund-box');
+        if (t.refund) {
+          refundBox.hidden = false;
+          document.getElementById('d-refund').textContent = t.refund;
+        } else {
+          refundBox.hidden = true;
+        }
+
+        document.getElementById('d-fx-note').hidden = t.currency === 'BDT';
+        drawer.hidden = false;
+      }
+
+      document.getElementById('close-tx-drawer').addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('drawer-tx-close-btn').addEventListener('click', () => { drawer.hidden = true; });
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.hidden = true; });
+
+      function resetFilters() {
+        refSearch.value = '';
+        buyerSearch.value = '';
+        opSearch.value = '';
+        statusFilter.value = 'all';
+        methodFilter.value = 'all';
+        currencyFilter.value = 'all';
+        dateFrom.value = '';
+        dateTo.value = '';
+        sortFilter.value = 'newest';
+        currentPage = 1;
+        render();
+      }
+
+      [refSearch, buyerSearch, opSearch, statusFilter, methodFilter, currencyFilter, dateFrom, dateTo, sortFilter].forEach((el) => {
+        el.addEventListener('input', () => { currentPage = 1; render(); });
+        el.addEventListener('change', () => { currentPage = 1; render(); });
+      });
+
+      document.getElementById('tx-clear-filters').addEventListener('click', resetFilters);
+      document.getElementById('tx-empty-clear').addEventListener('click', resetFilters);
+      document.getElementById('tx-prev').addEventListener('click', () => { if (currentPage > 1) { currentPage--; render(); } });
+      document.getElementById('tx-next').addEventListener('click', () => { currentPage++; render(); });
+      document.getElementById('tx-p1').addEventListener('click', () => { currentPage = 1; render(); });
+      document.getElementById('tx-p2').addEventListener('click', () => { currentPage = 2; render(); });
+
+      const skelBtn = document.getElementById('tx-toggle-skeleton');
+      skelBtn.addEventListener('click', () => {
+        const showSkel = skeleton.hidden;
+        skeleton.hidden = !showSkel;
+        tbody.hidden = showSkel;
+        skelBtn.textContent = showSkel ? 'Show Loaded Transactions' : 'Preview Loading Skeleton';
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

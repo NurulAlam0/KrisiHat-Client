@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Status &amp; Order Confirmation — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Compact Public Navigation (Authenticated Buyer) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8 h-18 py-3 flex items-center justify-between gap-4 sm:gap-8">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7">
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Home</a>
+          <a href="../krishihaat-batches-desktop/HarvestBatchesDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Harvest Batches</a>
+          <a href="../krishihaat-about-desktop/AboutDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">About</a>
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">AI Assistant</a>
+        </nav>
+
+        <a href="../krishihaat-buyer-dashboard-desktop/BuyerDashboardDesktop.html" class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors shrink-0">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">FY</span>
+          <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Farhana Yasmin</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-8 py-8 sm:py-10 flex flex-col gap-6">
+
+      <!-- State Variant Switcher (Preview All 4 Payment-Result States) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Webhook-Authoritative Payment Result</span>
+        <div class="flex flex-wrap items-center gap-1 p-1 rounded border border-light-outline-variant bg-light-surface-container-low" role="group" aria-label="Preview payment result states">
+          <button type="button" data-pay-state="confirmed" class="state-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer">Confirmed</button>
+          <button type="button" data-pay-state="processing" class="state-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Processing</button>
+          <button type="button" data-pay-state="refund_pending" class="state-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Sold Out · Refund Pending</button>
+          <button type="button" data-pay-state="failed" class="state-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Failed / Cancelled</button>
+        </div>
+      </div>
+
+      <!-- 2. Payment Result Hero -->
+      <section id="result-hero" aria-live="polite" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 text-center flex flex-col items-center gap-3">
+        <span id="hero-icon-wrap" class="w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+          <span id="hero-icon" class="material-symbols-outlined text-[28px]" aria-hidden="true">check_circle</span>
+        </span>
+        <h1 id="hero-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Payment Successful!</h1>
+        <p id="hero-message" class="font-body text-body-md text-light-on-surface-variant max-w-xl text-balance">Your harvest pre-order has been confirmed. Thank you for choosing KrishiHaat.</p>
+        <div id="hero-ref-wrap" class="mt-1 px-3.5 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface break-all">
+          Confirmation Ref: <span id="hero-ref">pi_3QZ9x2LkdIwHu7ix0aBcDeFg</span>
+        </div>
+
+        <!-- Processing State Controls -->
+        <div id="processing-actions" hidden class="mt-2 flex flex-col items-center gap-2">
+          <button id="refresh-status-btn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-md inline-flex items-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Refresh Payment Status</span>
+          </button>
+          <p id="refresh-feedback" class="font-body text-body-sm text-light-on-surface-variant">Webhook confirmation can take a few moments. Refreshing checks the latest status without creating a duplicate order.</p>
+        </div>
+
+        <!-- Refund Pending Explanation -->
+        <p id="refund-pending-note" hidden class="font-body text-body-sm text-light-on-tertiary-container bg-light-tertiary-container/60 border border-light-tertiary/40 rounded px-4 py-2.5 max-w-xl">
+          Your payment was received, but the remaining harvest quantity was allocated before confirmation completed. A refund has been initiated and is awaiting confirmation from Stripe.
+        </p>
+      </section>
+
+      <!-- 3 & 4. Order Summary & Payment Summary -->
+      <div id="details-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+        <!-- 3. Order Summary Card -->
+        <section aria-label="Order Summary" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">Order Summary</h2>
+            <span id="order-status-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Confirmed</span>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <img src="images/image_1.png" alt="Himsagar Mango" class="w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface">Rajshahi Himsagar Grade-A</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Himsagar Mango · Padma Valley Growers</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Rajshahi · Expected Harvest: 28 Dec 2026</p>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-3 border-t border-light-outline-variant/60 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Order ID</dt><dd class="font-mono text-label-sm font-bold text-light-on-surface">ORD-2026-1042</dd></div>
+            <div><dt class="text-light-on-surface-variant">Ordered Quantity</dt><dd class="font-bold text-light-on-surface tabular-nums">50 kg</dd></div>
+            <div><dt class="text-light-on-surface-variant">Order Date</dt><dd class="font-bold text-light-on-surface">19 Dec 2026</dd></div>
+            <div><dt class="text-light-on-surface-variant">Growing District</dt><dd class="font-bold text-light-on-surface">Rajshahi</dd></div>
+          </dl>
+        </section>
+
+        <!-- 4. Payment Summary -->
+        <section aria-label="Payment Summary" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">Payment Summary</h2>
+            <span id="pay-status-badge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Succeeded</span>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Order Total (BDT)</dt><dd class="font-bold text-light-on-surface tabular-nums">৳9,500 BDT</dd></div>
+            <div><dt class="text-light-on-surface-variant">Stripe Charged Amount</dt><dd class="font-bold text-light-on-surface tabular-nums">9,500 BDT</dd></div>
+            <div><dt class="text-light-on-surface-variant">Charge Currency</dt><dd class="font-mono text-label-sm font-bold text-light-on-surface">BDT</dd></div>
+            <div><dt class="text-light-on-surface-variant">Payment Method</dt><dd id="pay-method" class="font-bold text-light-on-surface">Card</dd></div>
+            <div class="col-span-2"><dt class="text-light-on-surface-variant">Stripe Payment Intent</dt><dd id="pay-intent" class="font-mono text-label-sm text-light-on-surface break-all">pi_3QZ9x2LkdIwHu7ix0aBcDeFg</dd></div>
+            <div id="pay-confirmed-wrap" class="col-span-2"><dt class="text-light-on-surface-variant">Confirmation Date</dt><dd id="pay-confirmed-date" class="font-bold text-light-on-surface">19 Dec 2026, 11:21</dd></div>
+          </dl>
+        </section>
+
+      </div>
+
+      <!-- 5. Order Progress Timeline (Confirmed State) -->
+      <section id="progress-section" aria-label="Order Progress" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4">
+        <h2 class="font-title text-title-md text-light-on-surface">Order Progress</h2>
+        <ol class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+          <li class="flex sm:flex-col items-start gap-3 sm:gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">check</span></span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Order Created</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">19 Dec 2026</p>
+            </div>
+          </li>
+          <li class="flex sm:flex-col items-start gap-3 sm:gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">check</span></span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Payment Confirmed</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">19 Dec 2026</p>
+            </div>
+          </li>
+          <li class="flex sm:flex-col items-start gap-3 sm:gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">check</span></span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Order Confirmed</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Stock allocated</p>
+            </div>
+          </li>
+          <li class="flex sm:flex-col items-start gap-3 sm:gap-1.5">
+            <span class="w-7 h-7 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[16px]">agriculture</span></span>
+            <div>
+              <p class="font-label text-label-md text-light-on-surface-variant">Upcoming Harvest</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Expected 28 Dec 2026</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 6. Primary Actions -->
+      <section class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+        <a href="../krishihaat-buyer-orders-desktop/BuyerOrdersDesktop.html" class="w-full sm:w-auto px-6 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg text-center transition-colors">View My Orders</a>
+        <a id="secondary-cta" href="../krishihaat-batches-desktop/HarvestBatchesDesktop.html" class="w-full sm:w-auto px-6 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-center transition-colors">Explore More Harvests</a>
+      </section>
+
+      <!-- 7. Additional Help -->
+      <p class="text-center font-body text-body-sm text-light-on-surface-variant pb-4">
+        Need help with your order? Contact our support team.
+      </p>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const heroIconWrap = document.getElementById('hero-icon-wrap');
+      const heroIcon = document.getElementById('hero-icon');
+      const heroTitle = document.getElementById('hero-title');
+      const heroMsg = document.getElementById('hero-message');
+      const heroRefWrap = document.getElementById('hero-ref-wrap');
+      const heroRef = document.getElementById('hero-ref');
+      const procActions = document.getElementById('processing-actions');
+      const refundNote = document.getElementById('refund-pending-note');
+      const progressSec = document.getElementById('progress-section');
+      const orderBadge = document.getElementById('order-status-badge');
+      const payBadge = document.getElementById('pay-status-badge');
+      const payIntent = document.getElementById('pay-intent');
+      const payMethod = document.getElementById('pay-method');
+      const payConfirmedWrap = document.getElementById('pay-confirmed-wrap');
+      const secondaryCta = document.getElementById('secondary-cta');
+
+      function setState(state) {
+        document.querySelectorAll('.state-btn').forEach((b) => {
+          const active = b.dataset.payState === state;
+          b.className = active
+            ? 'state-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer'
+            : 'state-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer';
+        });
+
+        procActions.hidden = true;
+        refundNote.hidden = true;
+        progressSec.hidden = false;
+        heroRefWrap.hidden = false;
+        payConfirmedWrap.hidden = false;
+        secondaryCta.textContent = 'Explore More Harvests';
+        secondaryCta.href = '../krishihaat-batches-desktop/HarvestBatchesDesktop.html';
+
+        if (state === 'confirmed') {
+          heroIconWrap.className = 'w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center';
+          heroIcon.textContent = 'check_circle';
+          heroTitle.textContent = 'Payment Successful!';
+          heroMsg.textContent = 'Your harvest pre-order has been confirmed. Thank you for choosing KrishiHaat.';
+          heroRef.textContent = 'pi_3QZ9x2LkdIwHu7ix0aBcDeFg';
+          orderBadge.textContent = 'Confirmed';
+          orderBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm';
+          payBadge.textContent = 'Succeeded';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm';
+          payIntent.textContent = 'pi_3QZ9x2LkdIwHu7ix0aBcDeFg';
+          payMethod.textContent = 'Card';
+        } else if (state === 'processing') {
+          heroIconWrap.className = 'w-14 h-14 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center';
+          heroIcon.textContent = 'hourglass_top';
+          heroTitle.textContent = "We're Confirming Your Payment";
+          heroMsg.textContent = "Your payment has been received by the checkout process. We're waiting for final confirmation.";
+          heroRef.textContent = 'cs_live_c3D4e5F6g7H8i9J0k1L2mNoP';
+          procActions.hidden = false;
+          progressSec.hidden = true;
+          orderBadge.textContent = 'Pending Confirmation';
+          orderBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          payBadge.textContent = 'Pending';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          payIntent.textContent = 'Awaiting webhook assignment';
+          payMethod.textContent = 'Pending';
+          payConfirmedWrap.hidden = true;
+        } else if (state === 'refund_pending') {
+          heroIconWrap.className = 'w-14 h-14 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center';
+          heroIcon.textContent = 'warning';
+          heroTitle.textContent = 'Sold Out, Refund Pending';
+          heroMsg.textContent = 'Your payment was successful, but the requested harvest quantity could not be allocated.';
+          heroRef.textContent = 'pi_3QZ7j9LkdIwHu7ix5dEfGhIj';
+          refundNote.hidden = false;
+          progressSec.hidden = true;
+          orderBadge.textContent = 'Cancelled (Sold Out)';
+          orderBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          payBadge.textContent = 'Refund Pending';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          payIntent.textContent = 'pi_3QZ7j9LkdIwHu7ix5dEfGhIj';
+          payMethod.textContent = 'Card';
+        } else if (state === 'failed') {
+          heroIconWrap.className = 'w-14 h-14 rounded-full bg-error/10 text-error flex items-center justify-center';
+          heroIcon.textContent = 'error';
+          heroTitle.textContent = 'Payment Failed or Cancelled';
+          heroMsg.textContent = 'This checkout session did not complete payment. Review your order status in My Orders or return to the harvest batch.';
+          heroRef.textContent = 'cs_live_f6G7h8I9j0K1l2M3n4O5pQrS';
+          progressSec.hidden = true;
+          orderBadge.textContent = 'Awaiting Payment';
+          orderBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          payBadge.textContent = 'Failed / Cancelled';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-error/10 text-error font-label text-label-sm';
+          payIntent.textContent = 'Unavailable';
+          payMethod.textContent = 'Unavailable';
+          payConfirmedWrap.hidden = true;
+          secondaryCta.textContent = 'View Harvest Batch';
+          secondaryCta.href = '../krishihaat-batch-detail-desktop/BatchDetailDesktop.html';
+        }
+      }
+
+      document.querySelectorAll('.state-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setState(btn.dataset.payState));
+      });
+
+      document.getElementById('refresh-status-btn').addEventListener('click', () => {
+        document.getElementById('refresh-feedback').textContent = 'Checked latest webhook status — still awaiting final Stripe confirmation.';
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Unsuccessful — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Compact Public Navigation (Reused from Screen 19) -->
+    <header class="sticky top-0 z-40 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-4 sm:gap-8">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7">
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Home</a>
+          <a href="../krishihaat-batches-desktop/HarvestBatchesDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">Harvest Batches</a>
+          <a href="../krishihaat-about-desktop/AboutDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">About</a>
+          <a href="../krishihaat-homepage-desktop/HomepageDesktop.html#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors">AI Assistant</a>
+        </nav>
+
+        <a href="../krishihaat-buyer-dashboard-desktop/BuyerDashboardDesktop.html" class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors shrink-0">
+          <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm flex items-center justify-center">FY</span>
+          <span class="hidden sm:inline font-label text-label-md text-light-on-surface">Farhana Yasmin</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[920px] w-full mx-auto px-4 sm:px-8 py-8 sm:py-10 flex flex-col gap-6">
+
+      <!-- State Variant Switcher (All 4 Required Variants) -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Webhook-Authoritative Payment Status</span>
+        <div class="flex flex-wrap items-center gap-1 p-1 rounded border border-light-outline-variant bg-light-surface-container-low" role="group" aria-label="Preview payment failure states">
+          <button type="button" data-fail-state="failed" class="fail-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer">Confirmed Failed</button>
+          <button type="button" data-fail-state="expired" class="fail-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Checkout Expired</button>
+          <button type="button" data-fail-state="processing" class="fail-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Still Processing</button>
+          <button type="button" data-fail-state="refund_pending" class="fail-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer">Refund Pending</button>
+        </div>
+      </div>
+
+      <!-- 2. Payment Result Hero -->
+      <section aria-live="polite" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 sm:p-8 text-center flex flex-col items-center gap-3">
+        <span id="f-hero-icon-wrap" class="w-14 h-14 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+          <span id="f-hero-icon" class="material-symbols-outlined text-[28px]" aria-hidden="true">error_outline</span>
+        </span>
+        <span id="f-hero-badge" class="px-3 py-0.5 rounded-full bg-error/10 text-error font-label text-label-sm">Payment Status: Failed</span>
+        <h1 id="f-hero-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Payment Unsuccessful</h1>
+        <p id="f-hero-message" class="font-body text-body-md text-light-on-surface-variant max-w-xl text-balance">Your payment could not be completed. You can review your order details and try again when appropriate.</p>
+
+        <!-- Processing Controls -->
+        <div id="f-processing-box" hidden class="mt-2 flex flex-col items-center gap-2">
+          <button id="f-refresh-btn" type="button" class="px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-md inline-flex items-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Refresh Payment Status</span>
+          </button>
+          <p id="f-refresh-note" class="font-body text-body-sm text-light-on-surface-variant">Confirmation is still pending. Refreshing checks the latest webhook status safely.</p>
+        </div>
+
+        <!-- Refund Pending Notice -->
+        <p id="f-refund-note" hidden class="font-body text-body-sm text-light-on-tertiary-container bg-light-tertiary-container/60 border border-light-tertiary/40 rounded px-4 py-2.5 max-w-xl">
+          Payment succeeded, but the order could not be fulfilled. Your refund has been initiated and has not yet been confirmed by Stripe.
+        </p>
+      </section>
+
+      <!-- 3 & 4. Order Information & Payment Information -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+        <!-- 3. Order Information Card -->
+        <section aria-label="Order Information" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">Order Information</h2>
+            <span id="f-order-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Awaiting Payment</span>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <img src="images/image_1.png" alt="Green Chili" class="w-16 h-16 rounded object-cover border border-light-outline-variant shrink-0">
+            <div class="min-w-0">
+              <h3 class="font-title text-title-md text-light-on-surface">Jessore Spicy Green Chili</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Green Chili · Sundarban Orchard Co.</p>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 pt-3 border-t border-light-outline-variant/60 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Order ID</dt><dd class="font-mono text-label-sm font-bold text-light-on-surface">ORD-2026-1038</dd></div>
+            <div><dt class="text-light-on-surface-variant">Ordered Quantity</dt><dd class="font-bold text-light-on-surface tabular-nums">40 kg</dd></div>
+            <div><dt class="text-light-on-surface-variant">Order Date</dt><dd class="font-bold text-light-on-surface">19 Dec 2026</dd></div>
+            <div><dt class="text-light-on-surface-variant">Order Total (BDT)</dt><dd class="font-bold text-light-on-surface tabular-nums">৳4,750 BDT</dd></div>
+          </dl>
+        </section>
+
+        <!-- 4. Payment Information Card -->
+        <section aria-label="Payment Information" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">Payment Information</h2>
+            <span id="f-pay-badge" class="px-2.5 py-0.5 rounded-full bg-error/10 text-error font-label text-label-sm">Failed</span>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 font-body text-body-sm">
+            <div><dt class="text-light-on-surface-variant">Payment Reference</dt><dd id="f-pay-ref" class="font-mono text-label-sm font-bold text-light-on-surface">PAY-2026-0887</dd></div>
+            <div><dt class="text-light-on-surface-variant">Payment Status</dt><dd id="f-pay-status-text" class="font-bold text-light-on-surface">Failed</dd></div>
+            <div class="col-span-2"><dt class="text-light-on-surface-variant">Stripe Checkout Session</dt><dd id="f-session" class="font-mono text-label-sm text-light-on-surface break-all">cs_live_e5F6g7H8i9J0k1L2m3N4oPqR</dd></div>
+            <div class="col-span-2"><dt class="text-light-on-surface-variant">Stripe Payment Intent</dt><dd id="f-intent" class="font-mono text-label-sm text-light-on-surface break-all">pi_3QZ8q1LkdIwHu7ix8mNoPqRs</dd></div>
+            <div><dt class="text-light-on-surface-variant">Charged Amount</dt><dd id="f-charged" class="font-bold text-light-on-surface tabular-nums">4,750 BDT</dd></div>
+            <div><dt class="text-light-on-surface-variant">Payment Method</dt><dd id="f-method" class="font-bold text-light-on-surface">Card</dd></div>
+            <div id="f-date-wrap" class="col-span-2"><dt id="f-date-label" class="text-light-on-surface-variant">Failure Date</dt><dd id="f-date-val" class="font-bold text-light-on-surface">19 Dec 2026, 15:02</dd></div>
+          </dl>
+        </section>
+
+      </div>
+
+      <!-- 5. Helpful Explanation -->
+      <section aria-label="Payment Troubleshooting Information" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-5 flex items-start gap-3.5">
+        <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0 mt-0.5" aria-hidden="true">info</span>
+        <div class="font-body text-body-sm text-light-on-surface-variant flex flex-col gap-1">
+          <p class="font-bold text-light-on-surface">Why did this happen?</p>
+          <p id="f-explanation-text">A payment may not complete if the payment method was declined, the checkout session expired, or the transaction could not be authorized. If you are unsure about a charge, review your authoritative payment status in My Orders.</p>
+        </div>
+      </section>
+
+      <!-- 6. Primary Actions -->
+      <section class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+        <a id="f-retry-cta" href="../krishihaat-batch-detail-desktop/BatchDetailDesktop.html" class="w-full sm:w-auto px-6 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-secondary font-label text-label-lg text-center transition-colors">Try Payment Again</a>
+        <a href="../krishihaat-buyer-orders-desktop/BuyerOrdersDesktop.html" class="w-full sm:w-auto px-6 py-3 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg text-center transition-colors">Return to My Orders</a>
+        <a href="../krishihaat-batches-desktop/HarvestBatchesDesktop.html" class="w-full sm:w-auto px-5 py-3 rounded font-label text-label-lg text-light-primary hover:underline text-center">Explore Harvests</a>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const iconWrap = document.getElementById('f-hero-icon-wrap');
+      const icon = document.getElementById('f-hero-icon');
+      const badge = document.getElementById('f-hero-badge');
+      const title = document.getElementById('f-hero-title');
+      const msg = document.getElementById('f-hero-message');
+      const procBox = document.getElementById('f-processing-box');
+      const refundNote = document.getElementById('f-refund-note');
+      const orderBadge = document.getElementById('f-order-badge');
+      const payBadge = document.getElementById('f-pay-badge');
+      const payStatusText = document.getElementById('f-pay-status-text');
+      const intentEl = document.getElementById('f-intent');
+      const methodEl = document.getElementById('f-method');
+      const dateWrap = document.getElementById('f-date-wrap');
+      const dateLabel = document.getElementById('f-date-label');
+      const retryCta = document.getElementById('f-retry-cta');
+      const explanation = document.getElementById('f-explanation-text');
+
+      function setState(st) {
+        document.querySelectorAll('.fail-btn').forEach((b) => {
+          const active = b.dataset.failState === st;
+          b.className = active
+            ? 'fail-btn px-3 py-1.5 rounded-sm font-label text-label-sm bg-light-primary text-light-on-primary cursor-pointer'
+            : 'fail-btn px-3 py-1.5 rounded-sm font-label text-label-sm text-light-on-surface-variant cursor-pointer';
+        });
+
+        procBox.hidden = true;
+        refundNote.hidden = true;
+        dateWrap.hidden = false;
+        retryCta.hidden = false;
+
+        if (st === 'failed') {
+          iconWrap.className = 'w-14 h-14 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center';
+          icon.textContent = 'error_outline';
+          badge.className = 'px-3 py-0.5 rounded-full bg-error/10 text-error font-label text-label-sm';
+          badge.textContent = 'Payment Status: Failed';
+          title.textContent = 'Payment Unsuccessful';
+          msg.textContent = 'Your payment could not be completed. You can review your order details and try again when appropriate.';
+          orderBadge.textContent = 'Awaiting Payment';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-error/10 text-error font-label text-label-sm';
+          payBadge.textContent = 'Failed';
+          payStatusText.textContent = 'Failed';
+          intentEl.textContent = 'pi_3QZ8q1LkdIwHu7ix8mNoPqRs';
+          methodEl.textContent = 'Card';
+          dateLabel.textContent = 'Failure Date';
+          explanation.textContent = 'A payment may fail because the payment method was declined, the checkout session expired, or the transaction could not be completed. Retry is permitted for this order.';
+        } else if (st === 'expired') {
+          iconWrap.className = 'w-14 h-14 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center';
+          icon.textContent = 'timer_off';
+          badge.className = 'px-3 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          badge.textContent = 'Payment Status: Cancelled';
+          title.textContent = 'Your Checkout Session Expired';
+          msg.textContent = 'The Stripe Checkout session expired before payment was completed. Your order has not been confirmed.';
+          orderBadge.textContent = 'Awaiting Payment';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+          payBadge.textContent = 'Cancelled';
+          payStatusText.textContent = 'Cancelled';
+          intentEl.textContent = 'Unavailable';
+          methodEl.textContent = 'Unavailable';
+          dateLabel.textContent = 'Expired Date';
+          explanation.textContent = 'Checkout sessions expire automatically after a period of inactivity. You may start a new checkout session if the harvest batch is still open.';
+        } else if (st === 'processing') {
+          iconWrap.className = 'w-14 h-14 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center';
+          icon.textContent = 'hourglass_top';
+          badge.className = 'px-3 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          badge.textContent = 'Payment Status: Pending';
+          title.textContent = 'Payment Status Is Being Confirmed';
+          msg.textContent = 'We are still waiting for final webhook confirmation from Stripe. Please refresh to check the updated status.';
+          procBox.hidden = false;
+          retryCta.hidden = true;
+          orderBadge.textContent = 'Pending Confirmation';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          payBadge.textContent = 'Pending';
+          payStatusText.textContent = 'Pending';
+          intentEl.textContent = 'Awaiting webhook assignment';
+          methodEl.textContent = 'Pending';
+          dateWrap.hidden = true;
+          explanation.textContent = 'Do not initiate a duplicate payment while confirmation is pending. Once Stripe sends the final webhook event, your order status will update automatically.';
+        } else if (st === 'refund_pending') {
+          iconWrap.className = 'w-14 h-14 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center';
+          icon.textContent = 'warning';
+          badge.className = 'px-3 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          badge.textContent = 'Payment Status: Refund Pending';
+          title.textContent = 'Payment Received — Refund Pending';
+          msg.textContent = 'Your payment was received, but the requested harvest batch could not be fulfilled.';
+          refundNote.hidden = false;
+          retryCta.hidden = true;
+          orderBadge.textContent = 'Cancelled (Sold Out)';
+          payBadge.className = 'px-2.5 py-0.5 rounded-full bg-light-tertiary-container text-light-on-tertiary-container font-label text-label-sm';
+          payBadge.textContent = 'Refund Pending';
+          payStatusText.textContent = 'Refund Pending';
+          intentEl.textContent = 'pi_3QZ7j9LkdIwHu7ix5dEfGhIj';
+          methodEl.textContent = 'Card';
+          dateLabel.textContent = 'Refund Initiated';
+          explanation.textContent = 'The refund has been submitted to Stripe and has not yet been confirmed. You can track the final refund confirmation in My Orders.';
+        }
+      }
+
+      document.querySelectorAll('.fail-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setState(btn.dataset.failState));
+      });
+
+      document.getElementById('f-refresh-btn').addEventListener('click', () => {
+        document.getElementById('f-refresh-note').textContent = 'Checked latest webhook status — confirmation is still pending.';
+      });
+    })();
+  </script>
+
+
+</body></html>

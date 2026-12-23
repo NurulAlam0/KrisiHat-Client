@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgot Password — KrishiHaat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest-green': '#234B35',
+        'natural-green': '#527B45',
+        'warm-cream': '#F7F5ED',
+        'soft-white': '#FFFFFF',
+        'earth-brown': '#A86F43',
+        'primary-text': '#252B25',
+        'muted-text': '#777D72',
+        'success': '#2E6F40',
+        'warning': '#98653D',
+        'error': '#BA1A1A',
+        'light-primary': '#234B35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE9DF',
+        'light-on-primary-container': '#163322',
+        'light-secondary': '#527B45',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF3EA',
+        'light-on-secondary-container': '#234B35',
+        'light-tertiary': '#865229',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EAE0',
+        'light-on-tertiary-container': '#4E2601',
+        'light-background': '#F7F5ED',
+        'light-on-background': '#252B25',
+        'light-surface': '#F7F5ED',
+        'light-on-surface': '#252B25',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F1E9',
+        'light-surface-container': '#EAE8E0',
+        'light-surface-container-high': '#E4E3DB',
+        'light-on-surface-variant': '#52584E',
+        'light-outline': '#777D72',
+        'light-outline-variant': '#D9D6CA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-[48%_52%]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Visual Panel (48%) -->
+    <aside class="relative hidden lg:flex flex-col justify-between min-h-[1024px] bg-light-primary overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <img src="images/image_1.png" alt="Bangladeshi farmer standing in a lush green crop field in morning daylight" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/85 via-light-on-surface/25 to-light-on-surface/40" aria-hidden="true"></div>
+
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 p-10">
+        <a href="../krishihaat-homepage-desktop/HomepageDesktop.html" class="inline-flex items-center gap-3 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+          <span class="w-9 h-9 rounded bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 11c0-4 3.5-7 8-7 0 4.5-3 8-8 8Z"></path>
+              <path d="M5 13h14l-1.5 6.5a2 2 0 0 1-2 1.5h-7a2 2 0 0 1-2-1.5L5 13Z"></path>
+              <path d="M9.5 13v8"></path>
+              <path d="M14.5 13v8"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-md text-light-primary tracking-tight">KrishiHaat</span>
+        </a>
+      </div>
+
+      <!-- Bottom Editorial Message -->
+      <div class="relative z-10 p-10 max-w-lg flex flex-col gap-3">
+        <span class="font-label text-label-sm uppercase tracking-wider text-light-primary-container">
+          From local farms to your home.
+        </span>
+        <h2 class="font-display text-headline-lg text-light-on-primary text-balance">
+          Back to your harvest in moments.
+        </h2>
+        <p class="font-body text-body-lg text-light-primary-container text-pretty">
+          We keep your account secure so your seasonal pre-orders and farm connections stay protected.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Recovery Panel (52%) -->
+    <main class="flex flex-col justify-center px-6 sm:px-12 py-12 bg-light-surface">
+      <div class="w-full max-w-md mx-auto flex flex-col gap-7">
+
+        <!-- Back to Login link -->
+        <div class="flex items-center justify-between">
+          <a href="../krishihaat-login-desktop/LoginDesktop.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to Login</span>
+          </a>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">/forgot-password</span>
+        </div>
+
+        <!-- Default Form View -->
+        <section id="fp-form-view" class="flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">
+              ACCOUNT RECOVERY
+            </span>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Forgot your password?
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Enter your registered email address and we’ll send you a secure link to reset your password.
+            </p>
+          </div>
+
+          <!-- Error / Request Failure Banner -->
+          <div id="fp-alert" hidden role="alert" class="rounded border border-error/30 bg-error/10 text-error p-3.5 flex items-start justify-between gap-3 font-body text-body-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+              <span id="fp-alert-text">Unable to send reset instructions right now. Please try again.</span>
+            </div>
+            <button id="fp-retry-btn" type="button" class="font-label text-label-sm uppercase tracking-wider underline underline-offset-2 shrink-0 cursor-pointer">
+              Retry
+            </button>
+          </div>
+
+          <!-- Recovery Form -->
+          <form id="fp-form" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-6 sm:p-7 flex flex-col gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="fp-email" class="font-label text-label-md text-light-on-surface">Email address</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="fp-email" name="email" type="email" autocomplete="email" placeholder="Enter your registered email" required class="w-full h-12 pl-11 pr-4 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+              <p id="fp-email-error" hidden class="font-body text-body-sm text-error"></p>
+            </div>
+
+            <button id="fp-submit-btn" type="submit" class="w-full h-12 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change flex items-center justify-center gap-2 cursor-pointer">
+              <svg id="fp-spinner" hidden class="animate-spin w-5 h-5 text-light-on-primary" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
+              </svg>
+              <span id="fp-submit-text">Send Reset Link</span>
+            </button>
+          </form>
+
+          <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+            Remembered your password?
+            <a href="../krishihaat-login-desktop/LoginDesktop.html" class="font-label text-label-md text-light-primary hover:text-light-secondary underline underline-offset-2 ml-1">Back to Login</a>
+          </p>
+        </section>
+
+        <!-- Generic Confirmation View -->
+        <section id="fp-success-view" hidden class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-7 flex flex-col gap-5">
+          <div class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mark_email_read</span>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm uppercase tracking-wider text-light-tertiary">RESET LINK SENT</span>
+            <h2 class="font-headline text-headline-lg text-light-on-surface">Check your inbox</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              If an account exists for <span id="fp-submitted-email" class="font-label text-light-on-surface">your email</span>, we’ve sent password reset instructions. Please check your inbox and spam folder.
+            </p>
+          </div>
+          <div class="rounded border border-light-outline-variant bg-light-surface-container-low p-3.5 flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">schedule</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              For your security, the reset link will expire in 30 minutes.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <a href="../krishihaat-login-desktop/LoginDesktop.html" class="flex-1 h-12 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-secondary transition-colors flex items-center justify-center">
+              Back to Login
+            </a>
+            <button id="fp-another-btn" type="button" class="flex-1 h-12 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors cursor-pointer">
+              Try another email
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const formView = document.getElementById('fp-form-view');
+      const successView = document.getElementById('fp-success-view');
+      const form = document.getElementById('fp-form');
+      const emailInput = document.getElementById('fp-email');
+      const emailError = document.getElementById('fp-email-error');
+      const alertBox = document.getElementById('fp-alert');
+      const retryBtn = document.getElementById('fp-retry-btn');
+      const submitBtn = document.getElementById('fp-submit-btn');
+      const spinner = document.getElementById('fp-spinner');
+      const submitText = document.getElementById('fp-submit-text');
+      const submittedEmail = document.getElementById('fp-submitted-email');
+      const anotherBtn = document.getElementById('fp-another-btn');
+
+      function sendRequest() {
+        const email = emailInput.value.trim();
+        emailError.hidden = true;
+        alertBox.hidden = true;
+
+        if (!email) {
+          emailError.textContent = 'Email address is required.';
+          emailError.hidden = false;
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          emailError.textContent = 'Please enter a valid email address.';
+          emailError.hidden = false;
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-80');
+        spinner.hidden = false;
+        submitText.textContent = 'Sending Reset Link...';
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-80');
+          spinner.hidden = true;
+          submitText.textContent = 'Send Reset Link';
+
+          if (email.toLowerCase().includes('fail')) {
+            alertBox.hidden = false;
+            return;
+          }
+
+          submittedEmail.textContent = email;
+          formView.hidden = true;
+          successView.hidden = false;
+        }, 700);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        sendRequest();
+      });
+
+      retryBtn.addEventListener('click', sendRequest);
+
+      anotherBtn.addEventListener('click', function () {
+        successView.hidden = true;
+        formView.hidden = false;
+        emailInput.focus();
+      });
+    })();
+  </script>
+
+
+</body></html>
